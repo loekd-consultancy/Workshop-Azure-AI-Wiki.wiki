@@ -57,7 +57,7 @@ On the bottom of your screen, there should be a tab named 'Ports'. During debugg
 The final things to know are for troubleshooting and cost saving purposes.
 
 ### Operations
-- If you run into an issue with your CodeSpace, sometimes it helps to rebuild the container. Press `CTRL+ALT+P` or `CTRL+COMMAND+P` on MacOs to open the command pallete. Type 'Codespaces: Rebuild Container' to rebuild. Your code changes won't be lost, so it's safe to do this.
+- If you run into an issue with your CodeSpace, sometimes it helps to rebuild the container. Press `CTRL+SHIFT+P` or `COMMAND+SHIFT+P` on MacOs to open the command pallete. Type 'Codespaces: Rebuild Container' to rebuild. Your code changes won't be lost, so it's safe to do this.
 - Running a CodeSpace costs money, once your monthly free credits have been used you will be charged. To minimize costs, shut down the CodeSpace if you are not using it. File changes will not be lost.
 
 That's it, you now have a basic understanding of GitHub Codespaces!
