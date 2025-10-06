@@ -24,3 +24,23 @@ Go to https://github.com/loekd-consultancy/Workshop-Azure-AI to find the reposit
 - Press 'Create CodeSpace'.
 
 The created CodeSpace will have all the extensions and tooling you need pre-installed. This is because we are using a combination of DevContainers and scripting to set up the environment.
+
+## Getting started
+GitHub CodeSpaces is a cloud development environment that clones your repository into a container and opens it in VS Code in the Cloud. To get oriented quickly, use the Explorer to browse files, the Terminal for commands, the Run and Debug view to build/run, and the Ports view to see forwarded services.
+
+This CodeSpace has been configured specifically for the workshop. It contains all the tools you will need to do the labs later.
+If you are wondering how we did this, examine the 'devcontainer.json' file from the solution root: `.devcontainer/devcontainer.json`.
+It has 'features' that are scripts executed after the container was created. It has assigned named ports, so you can recognize them during debugging. Finally it has added some extensions to VS Code, to simplify development.
+
+### Building and debugging
+Get acquainted with your CodeSpace by building and running the solution we have prepared for you.
+
+- In the menu on the left hand side, select the 'play' button with a gear icon to open the 'Run and Debug' menu. 
+  <img width="1146" height="685" alt="image" src="https://github.com/user-attachments/assets/1b7f0a8a-86a1-4627-88b7-26c863597c8f" />
+- Select 'Debug AppHost' in the dropdown menu.
+  <img width="1146" height="685" alt="image" src="https://github.com/user-attachments/assets/3f7a2228-d9e3-40de-ba49-1800c1b767e3" />
+- Press the 'play' button to the left of the dropdown to start debugging.
+
+### Operations
+- If you run into an issue with your CodeSpace, sometimes it helps to rebuild the container. Press `CTRL+ALT+P` or `CTRL+COMMAND+P` on MacOs to open the command pallete. Type 'Codespaces: Rebuild Container' to rebuild. Your code changes won't be lost, so it's safe to do this.
+- Running a CodeSpace costs money, once your monthly free credits have been used you will be charged. To minimize costs, shut down the CodeSpace if you are not using it. File changes will not be lost.
