@@ -34,7 +34,7 @@ Thanks to this set‑up, you get an API that can talk to OCR and a local LLM, pl
 #### Configuration
 Make sure the AppHost is configured to run Ollama locally.
 - Open the file `/workspaces/Workshop-Azure-AI/src/AskVantage/Aspire/AskVantage.AppHost/appsettings.json`
-- Replace the configuration file content with this content:
+- Ensure the content looks like this, replace the configuration file's content if needed:
   ```json
   {
     "Logging": {
@@ -44,17 +44,14 @@ Make sure the AppHost is configured to run Ollama locally.
         "Aspire.Hosting.Dcp": "Warning"
       }
     },
-    "ConnectionStrings": {
-      "openAiConnection": "Endpoint=https://oaiacct.openai.azure.com/;Key={OpenAI__ApiKey};"
-    },
-    "OpenAILocal": {
+    "OpenAI": {
       "RunLocal": true,
       "Endpoint": "http://questiongenerator/v1",
       "ApiKey": "NotNeeded"
     }
   }
   ```
-
+  > Note that the 'Open
 #### Debug the project
 
 - In the left hand side menu, open 'Run and Debug' (or press `CTRL+SHIFT+D` or `COMMAND+SHIFT+D`).
@@ -80,5 +77,123 @@ The next step is to have a look at the Aspire dashboard, which is very useful to
 - After a while, you should see one or more questions similar to this:
   <img width="1546" height="994" alt="image" src="https://github.com/user-attachments/assets/ce09428c-cae8-4fb4-b17c-6c14813d86e0" />
 
+Make sure to leave the project running for the next steps!
 
+## Running the prompty file
 
+The first step is to ensure that the LLM you want to work with is pulled into the Ollama container.
+The following command downloads the model if needed. 
+
+- Check the 'ports' tab in VS Code to get the port number of the questiongenerator container that is running on your CodeSpace. Replace the port number if needed.
+- Download the model
+   ```bash
+   curl -X POST http://localhost:11434/api/pull -d '{"name": "qwen2.5:7b"}'
+   ```
+
+- After the download completes, run this command to test the model:
+```bash
+curl -X POST http://localhost:11434/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen2.5:7b",
+    "messages": [{"role": "user", "content": "Hello, are you working?"}],
+    "max_tokens": 100
+  }'
+```
+
+The output should look similar to this:
+
+```json
+{"id":"chatcmpl-96","object":"chat.completion","created":1761493676,"model":"qwen2.5:7b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"Hello! I'm here and ready to help. How can I assist you today?"},"finish_reason":"stop"}],"usage":{"prompt_tokens":35,"completion_tokens":18,"total_tokens":53}}
+```
+
+- Open the 'local' prompty file on this location inside VS Code: `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty`
+  The file contains a few interesting sections. The most important one is the 'model' configuration. This specifies the LLM to use. We have chosen the `qwen2.5:7b` as a starting point. We define where Ollama is running the OpenAI endpoint, a token limit, and a temperature. 
+  (By playing with these parameters, we can optimize the model for the best possible answers. You can do this later, first we will make sure everything works.)
+  
+  ```yaml
+    model:
+    api: chat
+    configuration:
+      type: openai
+      base_url: http://localhost:11434/v1
+      api_key: "don't need one"
+
+    parameters:
+      max_tokens: 3000
+      temperature: 0.2
+      model: qwen2.5:7b
+  ```
+
+  The second interesting section is where the system prompt is defined and the output format is specified:
+  ```yaml
+  system:
+    You are an assistant that will help students learn. Students will upload text that was created by taking a photograph of a book. The text may contain typo's.
+    You will create 3 relevant questions that the student will likely need to answer about the text. Also add the answers and if possible, a reference to where in the input the answer could be found.
+    You will never make up any facts that aren't part of the text.    
+    JSON Schema: [{"question": "some question", "answer": "the answer", "reference": "reference to answer"}]
+
+  # Context
+  The input text is "{{input_text}}".
+
+  # Output
+  The output format should be JSON. Return an array. Every element must include a question, answer and reference. All fields are strings.     
+  Example:
+  JSON
+  [
+    {"question": "What are the main ingredients in spaghetti carbonara?", "answer": "eggs, cheese, pancetta, and black pepper", "reference": "Spaghetti carbonara is a classic Italian pasta dish made with eggs, cheese, pancetta, and black pepper."},
+    {"question": "How many servings does the recipe make?", "answer": "Serves 2", "reference": "Serves 2."},
+    {"question": "What should you do with the pasta water after cooking the spaghetti?", "answer": "Reserve about 250 ml (1 cup) pasta water", "reference": "Reserve about 250 ml (1 cup) pasta water; drain the pasta."}
+  ]
+  user:
+  Please generate three new questions, answers and references for this text: "{{input_text}}".
+  ```
+  The system prompt tells the model how to behave, what to expect, and how to answer. You can see that we've provided it with an example response in the `output` definition. The 'user' part is where a chat user would normally type their question. In this case there is no flexibility in the user input, we are always asking the same question.
+
+- Ensure that the **exact** same model you downloaded is defined as the value for `model` on line 16 of your prompty file.
+   ```yaml
+     parameters:
+       max_tokens: 3000
+       temperature: 0.2
+       model: qwen2.5:7b
+   ```
+- There is a small 'play' button on the top right corner.
+  <img width="162" height="132" alt="image" src="https://github.com/user-attachments/assets/80b4b758-9e34-45a0-9dcb-7b669bb61b19" />
+  Press the button to run the test prompt defined on the bottom of the file.
+- When asked to add or edit settings, make sure to add a configuration section like this:
+  ```json
+  "prompty.modelConfigurations": [
+        {
+            "name": "Generic"
+        }
+  ```
+    <img width="442" height="179" alt="image" src="https://github.com/user-attachments/assets/c5eb9f99-9d44-483b-a4ca-db57adfb7f91" />
+
+  - Select that configuration on the bottom right corner.
+    <img width="312" height="85" alt="image" src="https://github.com/user-attachments/assets/a0b1eaf5-327a-4a31-8f07-743f0484e9dd" />
+
+- Keep an eye on the 'output' tab in VS Code. It should first show this:
+
+  ```txt
+  2025-10-26 15:53:16.378 [info] Calling http://localhost:11434/v1/chat/completions
+  ```
+
+  After a while (maybe a minute), it should return output like this:
+  ```json
+  [
+    {"question": "What are the main ingredients used in making spaghetti carbonara?", "answer": "eggs, cheese, pancetta, and black pepper", "reference": "Spaghetti carbonara is a classic Italian pasta dish made with eggs, cheese, pancetta, and black pepper."},
+    {"question": "How many servings does this recipe make?", "answer": "Serves 2", "reference": "Serves 2."},
+    {"question": "What should you do after cooking the spaghetti in the skillet with guanciale and fat?", "answer": "Splash in a little pasta water to cool the pan slightly, then pour in the egg-cheese mixture and toss vigorously to coat.", "reference": "Off the heat, add spaghetti to the skillet; toss with guanciale and fat. Splash in a little pasta water to cool the pan slightly. Pour in the egg-cheese mixture and toss vigorously to coat."}
+  ]
+  ```
+
+### Using GitHub models
+You will have noticed that the models that are running inside Ollama work, but they are quite slow. Let's see if we can use hosted models to optimize the prompt and then port that back to the local prompt later.
+
+- Create a `.env` file with your GitHub token by running the following command:
+  ```bash
+  echo "GITHUB_TOKEN=$(gh auth token)" >> /workspaces/Workshop-Azure-AI/.env
+  ```
+  The Prompty extension supports reading variables from a .env file in the repository root. By creating this file, we can run models hosted by GitHub, and send a valid security token with the call.
+- Next, open the file `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty`
+- Execute the file. You should get an answer in the 'output' tab within a few seconds.
