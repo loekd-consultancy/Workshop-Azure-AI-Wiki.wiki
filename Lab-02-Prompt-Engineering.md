@@ -116,7 +116,7 @@ If you see this, everything works as expected.
 Within the projects, you can find 3 very similar prompty files in the folder `src/AskVantage/Apis/ImageApi/Prompts`:
   - The file [GenerateQuestions.local.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty) is intended to be run locally using Ollama.
   - The file [GenerateQuestions.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.prompty) is intended to be run using Azure OpenAI.
-  - The last file GenerateQuestions.GitHub.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty) targets models running in GitHub, which you can use with a registered account.
+  - The last file [GenerateQuestions.GitHub.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty) targets models running in GitHub, which you can use with a registered account.
 
 - Open the 'local' prompty file on this location inside VS Code: `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty`
   The file contains a few interesting sections. The most important one is the 'model' configuration. This specifies the LLM to use. We have chosen the `qwen2.5:7b` as a starting point. We define where Ollama is running the OpenAI endpoint, a token limit, and a temperature. 
