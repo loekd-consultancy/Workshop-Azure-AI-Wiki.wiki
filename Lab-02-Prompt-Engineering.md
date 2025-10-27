@@ -281,7 +281,7 @@ Optimal Settings for Your Use Case:
 - Test with different temperature settings
 
 
-### Bonus
+## Bonus
 A really nice way to quickly test multiple models, with different settings is to use the GitHub playground.
 You can find it [here](https://github.com/marketplace/models/azure-openai/gpt-5/prompt)
 - Click on 'Playground'
