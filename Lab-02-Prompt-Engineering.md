@@ -148,14 +148,13 @@ Within the projects, you can find 3 very similar prompty files in the folder `sr
   The input text is "{{input_text}}".
 
   # Output
-  The output format should be JSON. Return an array. Every element must include a question, answer and reference. All fields are strings.     
+  The output format should be JSON. Return an array. Every element must include a question, answer and reference. All fields are strings.   
   Example:
   JSON
   [
-    {"question": "What are the main ingredients in spaghetti carbonara?", "answer": "eggs, cheese, pancetta, and black pepper", "reference": "Spaghetti carbonara is a classic Italian pasta dish made with eggs, cheese, pancetta, and black pepper."},
-    {"question": "How many servings does the recipe make?", "answer": "Serves 2", "reference": "Serves 2."},
-    {"question": "What should you do with the pasta water after cooking the spaghetti?", "answer": "Reserve about 250 ml (1 cup) pasta water", "reference": "Reserve about 250 ml (1 cup) pasta water; drain the pasta."}
+    [{"question": "some question", "answer": "the answer", "reference": "reference to answer"}] 
   ]
+
   user:
   Please generate three new questions, answers and references for this text: "{{input_text}}".
   ```
