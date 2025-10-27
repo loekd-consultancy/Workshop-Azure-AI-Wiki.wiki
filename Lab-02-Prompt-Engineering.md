@@ -80,6 +80,9 @@ The next step is to have a look at the Aspire dashboard, which is very useful to
 Make sure to leave the project running for the next steps!
 
 ## Running the prompty file
+In this chapter you will learn how to work with Prompty files in multiple scenarios.
+
+### Pull and test the model
 
 The first step is to ensure that the LLM you want to work with is pulled into the Ollama container.
 The following command downloads the model if needed. 
@@ -106,6 +109,14 @@ The output should look similar to this:
 ```json
 {"id":"chatcmpl-96","object":"chat.completion","created":1761493676,"model":"qwen2.5:7b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"Hello! I'm here and ready to help. How can I assist you today?"},"finish_reason":"stop"}],"usage":{"prompt_tokens":35,"completion_tokens":18,"total_tokens":53}}
 ```
+If you see this, everything works as expected.
+
+### Examining the Prompty files
+
+Within the projects, you can find 3 very similar prompty files in the folder `src/AskVantage/Apis/ImageApi/Prompts`:
+  - The file [GenerateQuestions.local.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty) is intended to be run locally using Ollama.
+  - The file [GenerateQuestions.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.prompty) is intended to be run using Azure OpenAI.
+  - The last file GenerateQuestions.GitHub.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty) targets models running in GitHub, which you can use with a registered account.
 
 - Open the 'local' prompty file on this location inside VS Code: `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty`
   The file contains a few interesting sections. The most important one is the 'model' configuration. This specifies the LLM to use. We have chosen the `qwen2.5:7b` as a starting point. We define where Ollama is running the OpenAI endpoint, a token limit, and a temperature. 
@@ -150,6 +161,21 @@ The output should look similar to this:
   ```
   The system prompt tells the model how to behave, what to expect, and how to answer. You can see that we've provided it with an example response in the `output` definition. The 'user' part is where a chat user would normally type their question. In this case there is no flexibility in the user input, we are always asking the same question.
 
+
+***
+### Known issue in Prompty Extension
+
+Sometimes the extension is a bit buggy, and it gives you error messages like this:
+```txt
+2025-10-27 15:56:01.389 [error] Error: undefined type isn't supported.
+Call Stack: Error: undefined type isn't supported.
+```
+In that case, wait a few seconds and try again.
+
+
+***
+
+
 - Ensure that the **exact** same model you downloaded is defined as the value for `model` on line 16 of your prompty file.
    ```yaml
      parameters:
@@ -187,13 +213,70 @@ The output should look similar to this:
   ]
   ```
 
-### Using GitHub models
-You will have noticed that the models that are running inside Ollama work, but they are quite slow. Let's see if we can use hosted models to optimize the prompt and then port that back to the local prompt later.
+### Using Prompty with GitHub models
+
+You will have noticed that the models that are running inside Ollama work, but they are quite slow. Let's see if we can use hosted models to optimize the prompt and then port that back to the local prompt later. 
 
 - Create a `.env` file with your GitHub token by running the following command:
   ```bash
+  rm -f /workspaces/Workshop-Azure-AI/.env
   echo "GITHUB_TOKEN=$(gh auth token)" >> /workspaces/Workshop-Azure-AI/.env
   ```
   The Prompty extension supports reading variables from a .env file in the repository root. By creating this file, we can run models hosted by GitHub, and send a valid security token with the call.
 - Next, open the file `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty`
 - Execute the file. You should get an answer in the 'output' tab within a few seconds.
+- In a new browser tab, visit the [GitHub Models page](https://github.com/marketplace/models) to see which models you can use.
+
+### Experimenting with Prompt engineering
+You will now make some changes to the prompt file and observe changes in the model's behavior.
+
+- In the Prompty file, change the temperature from 0.2 into 1.0 and run the prompt. The output should have the same structure, but if you read the output questions, there's a good chance that they are not directly related to the text, like this:
+```json
+{"question": "What makes carbonara different to other pasta dishes?", "answer": "no cream", "reference": "Classic carbonara: no cream, garlic, onion, or butter."},
+```
+> Note that if you increase the temperature to 2.0, you will get random data as output. Give that a try too.
+
+The model has used more creativity while answering. The risk here is that it will invent new 'facts' about the text. This is undesirable in this case. 
+- Put the temperature to 0.0, run the prompt and see the differences. The questions and answers should be more factual, like this:
+```json
+{"question": "What is the cooking method for the spaghetti in the recipe?", "answer": "just shy of al dente", "reference": "Cook 200 g spaghetti until just shy of al dente."}
+```
+
+- Another important exercise is selecting the right model. In the Prompty file, change the value of `model: meta-llama-3.1-8b-instruct` into `model: gpt-4o-mini`
+- Run the model again. You should see qood quality questions and answers.
+- Read through the following section an run some experiments.
+
+## Key learning points
+
+### Temperature Effects:
+- 0.0-0.3: Very consistent, factual outputs (good for structured data)
+- 0.4-0.7: Balanced creativity and consistency
+- 0.8-1.5: More creative but less predictable (can break JSON format)
+
+### Top_p Effects:
+- 0.05-0.2: Very conservative, predictable outputs (excellent for structured JSON)
+- 0.2-0.5: Balanced creativity while maintaining format compliance
+- 0.5-0.9: More creative question phrasing, may occasionally break format
+- 0.9-1.0: Maximum creativity, higher risk of format violations
+
+Interaction with Temperature:
+- Low temp + Low top_p: Maximum consistency, minimal variation
+- Low temp + High top_p: Slightly more creative while staying factual
+- High temp + Low top_p: Controlled creativity within narrow token selection
+- High temp + High top_p: Maximum creativity, highest format risk
+
+Optimal Settings for Your Use Case:
+- Production: temperature: 0.2-0.4, top_p: 0.1-0.3
+- Controlled creative: temperature: 1.2, top_p: 0.2
+- Creative: temperature: 0.7-1.0, top_p: 0.5-0.8
+
+### Model Differences:
+- GPT-4o-mini: Generally better at following JSON format constraints, faster responses
+- Meta Llama 3.1: More creative responses, may need stronger prompts for structured output
+
+### Prompt Engineering Tips:
+- Be specific about format requirements
+- Use system messages to set role and constraints
+- Provide examples of desired output
+- Use clear, unambiguous instructions
+- Test with different temperature settings
