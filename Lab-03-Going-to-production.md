@@ -227,13 +227,13 @@ We have created a backup of the original Redis based component and replaced it w
   apiVersion: dapr.io/v1alpha1
   kind: Component
   metadata:
-    name: blobstoragestatestorecomponent
+    name: imageapistatestorecomponent
     namespace: default
     labels:
-      app: blobstoragestatestorecomponent
+      app: imageapistatestorecomponent
   spec:
     type: state.azure.blobstorage
-    version: v1
+    version: v2
     metadata:
     - name: accountName
       value: "<storageAccountName>"
@@ -253,13 +253,13 @@ We have created a backup of the original Redis based component and replaced it w
   apiVersion: dapr.io/v1alpha1
   kind: Component
   metadata:
-    name: blobstoragestatestorecomponent
+    name: imageapistatestorecomponent
     namespace: default
     labels:
-      app: blobstoragestatestorecomponent
+      app: imageapistatestorecomponent
   spec:
     type: state.azure.blobstorage
-    version: v1
+    version: v2
     metadata:
     - name: accountName
       value: "stworkshopzblabgkd44vghv"
