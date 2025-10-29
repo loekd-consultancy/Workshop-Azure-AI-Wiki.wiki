@@ -241,7 +241,7 @@ We have created a backup of the original Redis based component and replaced it w
   ```bash
   sed -e "s#<storageAccountName>#$STORAGE_ACCOUNT_NAME#" -e "s#<sasToken>#$SAS_TOKEN#" statestore.yaml.template > statestore.yaml
   ```
-- In VS Code ensure that the variables have been properly replaced. Your file should now look like this, but with different placeholder replacement values of course: 
+- In VS Code ensure that the variables have been properly replaced. Your new `statestore.yaml` file should now look like this, but with different placeholder replacement values: 
   ```yaml
   apiVersion: dapr.io/v1alpha1
   kind: Component
