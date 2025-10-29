@@ -125,4 +125,65 @@ Of course, you don't have to use .NET Aspire to run Redis, you can also bring yo
 
     <img width="696" height="335" alt="image" src="https://github.com/user-attachments/assets/74234bf3-3758-47ca-9d9e-5aacd4aef8aa" />
 
+## Moving to Azure
 - You have now successfully replaced the state store used by the Dapr sidecar, by replacing one Redis container with another. But there's more you can do. You can also use a more persistent state store, like an Azure Storage container.
+- First, undo the changes you made earlier, so we have a clean working baseline:
+  ```bash
+  git reset --hard HEAD
+  docker rm -f redis
+  killall dotnet
+  ```
+### Log in with Azure CLI
+Your CodeSpace is preconfigured with the Azure CLI. Before we can create Azure resources, we need to be authenticated with Azure through Entra ID. 
+We assume you have access to an existing Azure subscription. If you don't have one, sign up for a trial subscription [here]()
+- Run the following command to log into your personal Azure subscription:
+  ```bash
+  az login --use-device-code
+  ```
+- Copy the device code, and use the instructions to sign in.
+- If needed, select the proper subscription to work with.
+- In Azure, all resources are grouped into Resource Groups. Every app deployment starts with the creation of one. There are a few ways to do this, one of the most reliable ways is by using a Bicep template. Open the file `infrastructure/resourcegroup.bicep` in VS Code. Examine the contents:
+
+  ```bicep
+  targetScope = 'subscription'
+  param location string = 'westeurope'
+  param name string = 'rg-workshop'
+
+  resource resourceGroup 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+    name: name
+    location: location
+  }
+  ``` 
+- The word `targetScope` indicates that we want to deploy this template directly to your subscription. There's no resource group yet, that's what we are doing now. This deployment needs to happen at the subscription level. There are parameters with default values, that specify the Azure region to deploy to, and the name of the resource group. Finally, there's a resource definition that describes the Storage Account we want. It uses the parameters. A Resource Group is a very simple resource, so the amount of variables defined is limited.
+
+Run the following command to use the Azure CLI to deploy the resource group, optionally change the `location`'s from `westeurope` to an Azure region close to you, like `eastus`:
+
+  ```bash
+  cd /workspaces/Workshop-Azure-AI/infrastructure
+  az deployment sub create --location westeurope --name tempstorageaccountdeployment --template-file resourcegroup.bicep --parameters location=westeurope
+  ```
+- Once this has completed, it's time to create an Azure Storage Account. We will use this to store key/value pairs. (using the Blob storage feature of that Storage Account). Examine the contents of the next Bicep template `infrastructure/separateStorageAccount.bicep`:
+
+  ```bicep
+  param location string = resourceGroup().location
+  param storageName string = 'sttemp${uniqueString(subscription().id)}'
+
+  resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+    name: storageName
+    location: location
+    sku: {
+      name: 'Standard_LRS'
+    }
+    kind: 'StorageV2'
+    properties: {
+      accessTier: 'Hot'
+      allowBlobPublicAccess: false
+      minimumTlsVersion: 'TLS1_2'
+      publicNetworkAccess: 'Enabled'
+    }
+  }
+  ```
+- This file does not have the `targetScope`, which means it will be deployed at the 'resource group' scope. The specific resource group being the one we have just created of course. We will pass that as a command line argument later. The parameters of this template define the location of the resource, which can be different from the location of the resource group, but is usually not. The second parameter is the name of the storage account. This needs to be globally unique, so we use a random string generated on your personal Azure subscription's identifier. This ensures that all participants are able to deploy this template without modification. The bottom part of the bicep file describes the Storage Account resource. It uses the hot storage tier, for best performance, allows access over the public internet (with authentication). Deploy the template using the following command:
+  ```bash
+  az deployment group create --resource-group rg-workshop --template-file separateStorageAccount.bicep
+  ```
