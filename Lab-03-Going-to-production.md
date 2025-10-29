@@ -182,8 +182,84 @@ Run the following command to use the Azure CLI to deploy the resource group, opt
       publicNetworkAccess: 'Enabled'
     }
   }
+
+  output storageAccountName string = storage.name
   ```
-- This file does not have the `targetScope`, which means it will be deployed at the 'resource group' scope. The specific resource group being the one we have just created of course. We will pass that as a command line argument later. The parameters of this template define the location of the resource, which can be different from the location of the resource group, but is usually not. The second parameter is the name of the storage account. This needs to be globally unique, so we use a random string generated on your personal Azure subscription's identifier. This ensures that all participants are able to deploy this template without modification. The bottom part of the bicep file describes the Storage Account resource. It uses the hot storage tier, for best performance, allows access over the public internet (with authentication). Deploy the template using the following command:
+- This file does not have the `targetScope`, which means it will be deployed at the 'resource group' scope. The specific resource group being the one we have just created of course. We will pass that as a command line argument later. The parameters of this template define the location of the resource, which can be different from the location of the resource group, but is usually not. The second parameter is the name of the storage account. This needs to be globally unique, so we use a random string generated on your personal Azure subscription's identifier. This ensures that all participants are able to deploy this template without modification. The bottom part of the bicep file describes the Storage Account resource. It uses the hot storage tier, for best performance, allows access over the public internet (with authentication). The output parameter will show the storage account name after deployment. You will need this for the next step. Deploy the template using the following command:
   ```bash
   az deployment group create --resource-group rg-workshop --template-file separateStorageAccount.bicep
+  ```
+
+- Wait a minute or two until the deployment completes. After that, you should have a storage account. 
+- Run this command to put the name of the storage account into a variable:
+  ```bash
+  STORAGE_ACCOUNT_NAME=$(az storage account list --resource-group rg-workshop --query '[0].name' --output tsv)
+  echo $STORAGE_ACCOUNT_NAME
+  ```
+- The next step is to get authorization to access it. We can use a SAS token to get access to the storage account, which is a secret value that allows a specific set of storage operations for a limited time. Create it by running this command:
+  ```bash
+  SAS_TOKEN=$(az storage account generate-sas \
+    --account-name $STORAGE_ACCOUNT_NAME \
+    --services b \
+    --resource-types sco \
+    --permissions racwdl \
+    --expiry 2026-01-01 \
+    --https-only \
+    --output tsv)
+  echo $SAS_TOKEN
+  ```
+- We now have the two values we need to create a valid Dapr state store component. To help you get started, we have created a template file which you can use as a starting point. Open the file `src/AskVantage/Aspire/AskVantage.AppHost/DaprComponents/statestore.yaml.template`. We will need to replace the existing state store file with this new version. Run the following command to do this:
+
+  ```bash
+  cd /workspaces/Workshop-Azure-AI/src/AskVantage/Aspire/AskVantage.AppHost/DaprComponents
+  mv statestore.yaml statestore.yaml.bak
+  ```
+We have created a backup of the original Redis based component and replaced it with the Azure component. Now open the template file `` in VS Code.
+
+  ```yaml
+  apiVersion: dapr.io/v1alpha1
+  kind: Component
+  metadata:
+    name: blobstoragestatestorecomponent
+    namespace: default
+    labels:
+      app: blobstoragestatestorecomponent
+  spec:
+    type: state.azure.blobstorage
+    version: v1
+    metadata:
+    - name: accountName
+      value: "<storageAccountName>"
+    - name: accountKey  
+      value: "<sasToken>"
+    - name: containerName
+      value: "dapr-state"
+    scopes:
+    - image-api
+  ```
+- We need to replace the values for `accountKey` and `accountName` with the values we collected earlier. Copy and paste them into the document from the terminal. Alternatively, you can run this command which will do it for you:
+  ```bash
+  sed -e "s#<storageAccountName>#$STORAGE_ACCOUNT_NAME#" -e "s#<sasToken>#$SAS_TOKEN#" statestore.yaml.template > statestore.yaml
+  ```
+- In VS Code ensure that the variables have been properly replaced. Your file should now look like this, but with different placeholder replacement values of course: 
+  ```yaml
+  apiVersion: dapr.io/v1alpha1
+  kind: Component
+  metadata:
+    name: blobstoragestatestorecomponent
+    namespace: default
+    labels:
+      app: blobstoragestatestorecomponent
+  spec:
+    type: state.azure.blobstorage
+    version: v1
+    metadata:
+    - name: accountName
+      value: "stworkshopzblabgkd44vghv"
+    - name: accountKey
+      value: "se=2026-01-01&sp=rwdlac&spr=https&sv=2022-11-02&ss=b&srt=sco&sig=somelongsignature"
+    - name: containerName
+      value: "dapr-state"
+    scopes:
+    - image-api
   ```
