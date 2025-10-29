@@ -133,7 +133,7 @@ Of course, you don't have to use .NET Aspire to run Redis, you can also bring yo
   docker rm -f redis
   killall dotnet
   ```
-### Log in with Azure CLI
+### Log in with the Azure CLI
 Your CodeSpace is preconfigured with the Azure CLI. Before we can create Azure resources, we need to be authenticated with Azure through Entra ID. 
 We assume you have access to an existing Azure subscription. If you don't have one, sign up for a trial subscription [here]()
 - Run the following command to log into your personal Azure subscription:
@@ -156,12 +156,17 @@ We assume you have access to an existing Azure subscription. If you don't have o
   ``` 
 - The word `targetScope` indicates that we want to deploy this template directly to your subscription. There's no resource group yet, that's what we are doing now. This deployment needs to happen at the subscription level. There are parameters with default values, that specify the Azure region to deploy to, and the name of the resource group. Finally, there's a resource definition that describes the Storage Account we want. It uses the parameters. A Resource Group is a very simple resource, so the amount of variables defined is limited.
 
+### Create a Resource Group
+
 Run the following command to use the Azure CLI to deploy the resource group, optionally change the `location`'s from `westeurope` to an Azure region close to you, like `eastus`:
 
   ```bash
   cd /workspaces/Workshop-Azure-AI/infrastructure
   az deployment sub create --location westeurope --name tempstorageaccountdeployment --template-file resourcegroup.bicep --parameters location=westeurope
   ```
+
+### Create a Storage Account
+
 - Once this has completed, it's time to create an Azure Storage Account. We will use this to store key/value pairs. (using the Blob storage feature of that Storage Account). Examine the contents of the next Bicep template `infrastructure/separateStorageAccount.bicep`:
 
   ```bicep
@@ -189,6 +194,8 @@ Run the following command to use the Azure CLI to deploy the resource group, opt
   ```bash
   az deployment group create --resource-group rg-workshop --template-file separateStorageAccount.bicep
   ```
+
+### Create a new Dapr state store component file
 
 - Wait a minute or two until the deployment completes. After that, you should have a storage account. 
 - Run this command to put the name of the storage account into a variable:
