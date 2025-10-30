@@ -128,3 +128,9 @@ The previous lab ended with a deployment to Azure. Let's first see if that deplo
     ------------------  -----------------------------------------------
     frontend-container  acrworkshopzbl1abn23aalg.azurecr.io/frontend:v1
     ```
+- In your browser, refresh the App page from before. It should now show your customized App!
+
+<img width="468" height="183" alt="image" src="https://github.com/user-attachments/assets/5e8a9fac-dd6e-46bd-b388-c84caeb317e0" />
+
+- You have now deployed your App to production, using Infrastructure as Code and scripted commands. No manual steps like clicking in portals were required, and all steps can be executed from an automated delivery pipeline.
+
