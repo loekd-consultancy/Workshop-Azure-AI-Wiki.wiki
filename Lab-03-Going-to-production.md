@@ -126,7 +126,8 @@ Of course, you don't have to use .NET Aspire to run Redis, you can also bring yo
 
     <img width="696" height="335" alt="image" src="https://github.com/user-attachments/assets/74234bf3-3758-47ca-9d9e-5aacd4aef8aa" />
 
-## Moving to Azure
+## Moving State Storage to Azure
+
 - You have now successfully replaced the state store used by the Dapr sidecar, by replacing one Redis container with another. But there's more you can do. You can also use a more persistent state store, like an Azure Storage container.
 - First, undo the changes you made earlier, so we have a clean working baseline:
   ```bash
@@ -281,6 +282,9 @@ Alternatively, you can run this command which will do it for you:
     scopes:
     - image-api
   ```
+
+### Run the App with a new state store
+
 - If the placeholders have been replaced, it's now time to restart the application. In VS Code run the AppHost.
 - From the 'Ports' tab, open the Aspire dashboard. 
 - Open the Console Logs of the Dapr sidecar to verify everything works. Somewhere in the logs there should be a line similar to this:
@@ -288,4 +292,6 @@ Alternatively, you can run this command which will do it for you:
 `Component loaded: imageapistatestorecomponent (state.azure.blobstorage/v2)" app_id=imageapi instance=Mac.monsternet.local scope=dapr.runtime.processor type=log`
 
 - Seeing this log line means that the Sidecar is now using a different plugin, which is built to work with Azure Storage instead of Redis. The main benefit here is that we only needed to change the configuration files, no code. This means that your Dapr application can run in multiple environments (Development, Staging, Production) with totally different storage implementations without requiring modifications or complicated `if/else` constructs in code.
-This gives you a lot of flexibility. Moving to production
+This gives you a lot of flexibility when moving to production.
+
+## Moving everything to Azure
