@@ -16,22 +16,31 @@ Go to https://github.com/loekd-consultancy/Workshop-Azure-AI to find the reposit
 
 <img src="https://github.com/user-attachments/assets/52e6d6b2-7333-4cb3-8042-30148ff54d9b" />
 
-On this page you should find a drop down with `<> Code` on it. Select the `Codespaces` tab and the button with three dots. Click the first menu option `+ New with options`.
+On this page you should find a blue drop down with `<> Code` on it. Click it and select the `Codespaces` tab, followed by the button with three dots. See the red highlight in the picture below: 
+
+![](https://github.com/user-attachments/assets/68218752-b056-4225-8bd6-a6ea6ab243bf)
+
+Click the first menu option `+ New with options`.
 
 <img alt="image" src="https://github.com/user-attachments/assets/fa2f0ae7-395c-42c2-9d1f-f0a19bbc6d0e" />
 
-On the next screen, select a region that is close to you.
-- Select '4-Core' for Machine type.
-- Press 'Create Codespace'.
+On the next screen create a Codespace with the following configuration:
 
-The created CodeSpace will have all the extensions and tooling you need pre-installed. This is because we are using a combination of DevContainers and scripting to set up the environment.
+|Setting|Value|
+|---|---|
+|Branch|main|
+|Dev container configuration|Azure-AI|
+|Region|Pick one close to your location|
+|Machine type|4-core|
+
+The new Codespace will have all the extensions and tooling you need pre-installed. It uses a DevContainer definition and additional scripting to set up the environment.
 
 ## Getting started
-GitHub CodeSpaces is a cloud development environment that clones your repository into a container and opens it in VS Code in the Cloud. To get oriented quickly, use the Explorer to browse files, the Terminal for commands, the Run and Debug view to build/run, and the Ports view to see forwarded services.
+GitHub Codespaces is a cloud development environment that clones your repository into a container hosting a remote development server. By default, a browser connects to the server and opens a Visual Studio Code-like development environment. You can navigate around the repository by using the `Explorer` to browse files, `Terminal` for CLI commands, `Run and Debug` view to build/run, and the `Ports` view to see forwarded services.
 
-This CodeSpace has been configured specifically for the workshop. It contains all the tools you will need to do the labs later.
-If you are wondering how we did this, examine the 'devcontainer.json' file from the solution root: `.devcontainer/devcontainer.json`.
-It has 'features' that are scripts executed after the container was created. It has assigned named ports, so you can recognize them during debugging. Finally it has added some extensions to VS Code, to simplify development.
+This Codespace has been configured specifically for the workshop. It contains all the tools you will need to do the labs later.
+If you are wondering how we did this, examine the `devcontainer.json` file from the solution root: `.devcontainer/devcontainer.json`.
+It has `features` that are scripts executed after the container was created. It has assigned named ports, so you can recognize them during debugging. Finally, it has added some extensions to editor to simplify development.
 
 ### Building and debugging
 Get acquainted with your CodeSpace by building and running the solution we have prepared for you.
