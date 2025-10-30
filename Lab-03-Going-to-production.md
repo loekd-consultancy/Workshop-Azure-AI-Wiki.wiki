@@ -188,9 +188,23 @@ Run the following command to use the Azure CLI to deploy the resource group, opt
     }
   }
 
+  resource blobServices 'Microsoft.Storage/storageAccounts/blobServices@2023-01-01' = {
+    name: 'default'
+    parent: storage
+  }
+
+  resource daprStateContainer 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-01-01' = {
+    name: 'dapr-state'
+    parent: blobServices
+    properties: {
+      publicAccess: 'None'
+    }
+  }
+
   output storageAccountName string = storage.name
   ```
-- This file does not have the `targetScope`, which means it will be deployed at the 'resource group' scope. The specific resource group being the one we have just created of course. We will pass that as a command line argument later. The parameters of this template define the location of the resource, which can be different from the location of the resource group, but is usually not. The second parameter is the name of the storage account. This needs to be globally unique, so we use a random string generated on your personal Azure subscription's identifier. This ensures that all participants are able to deploy this template without modification. The bottom part of the bicep file describes the Storage Account resource. It uses the hot storage tier, for best performance, allows access over the public internet (with authentication). The output parameter will show the storage account name after deployment. You will need this for the next step. Deploy the template using the following command:
+- This file does not have the `targetScope`, which means it will be deployed at the 'resource group' scope. The specific resource group being the one we have just created of course. We will pass that as a command line argument later. The parameters of this template define the location of the resource, which can be different from the location of the resource group, but is usually not. The second parameter is the name of the storage account. This needs to be globally unique, so we use a random string generated on your personal Azure subscription's identifier. This ensures that all participants are able to deploy this template without modification. The bottom part of the bicep file describes the Storage Account resource. It uses the hot storage tier, for best performance, allows access over the public internet (with authentication). It will also enable the Blob storage service and create a Blob container, which will store the key/value pairs. The output parameter will show the storage account name after deployment. You will need this for the next step. Deploy the template using the following command:
+
   ```bash
   az deployment group create --resource-group rg-workshop --template-file separateStorageAccount.bicep
   ```
@@ -203,17 +217,10 @@ Run the following command to use the Azure CLI to deploy the resource group, opt
   STORAGE_ACCOUNT_NAME=$(az storage account list --resource-group rg-workshop --query '[0].name' --output tsv)
   echo $STORAGE_ACCOUNT_NAME
   ```
-- The next step is to get authorization to access it. We can use a SAS token to get access to the storage account, which is a secret value that allows a specific set of storage operations for a limited time. Create it by running this command:
+- The next step is to get authorization to access it. We can use the Account Key to get access to the storage account, which is a secret value that enables the owner to perform all storage operations. Create it by running this command:
   ```bash
-  SAS_TOKEN=$(az storage account generate-sas \
-    --account-name $STORAGE_ACCOUNT_NAME \
-    --services b \
-    --resource-types sco \
-    --permissions racwdl \
-    --expiry 2026-01-01 \
-    --https-only \
-    --output tsv)
-  echo $SAS_TOKEN
+  ACCOUNT_KEY=$(az storage account keys list --account-name $STORAGE_ACCOUNT_NAME --resource-group rg-workshop --query '[0].value' --output tsv)
+  echo $ACCOUNT_KEY
   ```
 - We now have the two values we need to create a valid Dapr state store component. To help you get started, we have created a template file which you can use as a starting point. Open the file `src/AskVantage/Aspire/AskVantage.AppHost/DaprComponents/statestore.yaml.template`. We will need to replace the existing state store file with this new version. Run the following command to do this:
 
@@ -238,15 +245,18 @@ We have created a backup of the original Redis based component and replaced it w
     - name: accountName
       value: "<storageAccountName>"
     - name: accountKey  
-      value: "<sasToken>"
+      value: "<accountKey>"
     - name: containerName
       value: "dapr-state"
     scopes:
     - image-api
   ```
-- We need to replace the values for `accountKey` and `accountName` with the values we collected earlier. Copy and paste them into the document from the terminal. Alternatively, you can run this command which will do it for you:
+- We need to replace the values for `accountKey` and `accountName` with the values we collected earlier. Copy and paste them into the document from the terminal. 
+
+Alternatively, you can run this command which will do it for you:
   ```bash
-  sed -e "s#<storageAccountName>#$STORAGE_ACCOUNT_NAME#" -e "s#<sasToken>#$SAS_TOKEN#" statestore.yaml.template > statestore.yaml
+  rm -f statestore.yaml
+  sed -e "s#<storageAccountName>#$STORAGE_ACCOUNT_NAME#" -e "s#<accountKey>#$ACCOUNT_KEY#" statestore.yaml.template > statestore.yaml
   ```
 - In VS Code ensure that the variables have been properly replaced. Your new `statestore.yaml` file should now look like this, but with different placeholder replacement values: 
   ```yaml
@@ -264,9 +274,17 @@ We have created a backup of the original Redis based component and replaced it w
     - name: accountName
       value: "stworkshopzblabgkd44vghv"
     - name: accountKey
-      value: "se=2026-01-01&sp=rwdlac&spr=https&sv=2022-11-02&ss=b&srt=sco&sig=somelongsignature"
+      value: "BASE64_CHARACTERS+SOME_MORE=="
     - name: containerName
       value: "dapr-state"
     scopes:
     - image-api
   ```
+- If the placeholders have been replaced, it's now time to restart the application. In VS Code run the AppHost.
+- From the 'Ports' tab, open the Aspire dashboard. 
+- Open the Console Logs of the Dapr sidecar to verify everything works. Somewhere in the logs there should be a line similar to this:
+
+`Component loaded: imageapistatestorecomponent (state.azure.blobstorage/v2)" app_id=imageapi instance=Mac.monsternet.local scope=dapr.runtime.processor type=log`
+
+- Seeing this log line means that the Sidecar is now using a different plugin, which is built to work with Azure Storage instead of Redis. The main benefit here is that we only needed to change the configuration files, no code. This means that your Dapr application can run in multiple environments (Development, Staging, Production) with totally different storage implementations without requiring modifications or complicated `if/else` constructs in code.
+This gives you a lot of flexibility. Moving to production
