@@ -86,7 +86,7 @@ The previous lab ended with a deployment to Azure. Let's first see if that deplo
 
 - Run the following command to get the URL of the 'frontend' container running in Azure Container Apps:
   ``` bash
-  
+  az containerapp show   --name frontend   --resource-group rg-workshop   --query "properties.configuration.ingress.fqdn"   --output tsv
   ```
   - The output should look similar to this:
     ```txt
