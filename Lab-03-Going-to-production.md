@@ -295,3 +295,46 @@ Alternatively, you can run this command which will do it for you:
 This gives you a lot of flexibility when moving to production.
 
 ## Moving everything to Azure
+
+The next step is to create infrastructure in Azure for the entire application. This will involve using services for compute, state, container image storage, logs storage, security and more. 
+
+### Azure Resources
+- Open the file `infrastructure/template.bicep` and examine the Azure resources it defines:
+
+| **Resource Name**          | **Type**                                      | **Purpose**                                                                 |
+|----------------------------|-----------------------------------------------|-----------------------------------------------------------------------------|
+| `logAnalyticsWorkspace`    | `Microsoft.OperationalInsights/workspaces`   | Creates a Log Analytics Workspace for monitoring and logging.              |
+| `userIdentity`             | `Microsoft.ManagedIdentity/userAssignedIdentities` | Creates a User-Assigned Managed Identity for secure resource access.       |
+| `containerEnv`             | `Microsoft.App/managedEnvironments`          | Sets up a managed environment for Azure Container Apps.                    |
+| `imageApiContainerApp`     | `Microsoft.App/containerApps`                | Deploys the backend container app (`image-api`) with Dapr integration.      |
+| `frontendContainerApp`     | `Microsoft.App/containerApps`                | Deploys the frontend container app with external ingress enabled.           |
+| `acr`                      | `Microsoft.ContainerRegistry/registries`     | Creates an Azure Container Registry (ACR) for storing container images.    |
+| `keyVault`                 | `Microsoft.KeyVault/vaults`                  | Creates an Azure Key Vault for secure storage of secrets and keys.          |
+| `storage`                  | `Microsoft.Storage/storageAccounts`          | Creates a Storage Account for blob storage and Dapr state management.       |
+| `daprStateStore`           | `Microsoft.App/managedEnvironments/daprComponents` | Configures a Dapr state store component using Azure Blob Storage.           |
+| `cognitiveOpenAI`          | `Microsoft.CognitiveServices/accounts`       | Creates an OpenAI Cognitive Service for AI capabilities.                   |
+| `cognitiveOCR`             | `Microsoft.CognitiveServices/accounts`       | Creates a Computer Vision Cognitive Service for OCR capabilities.          |
+| `openAIMiniDeployment`     | `Microsoft.CognitiveServices/accounts/deployments` | Deploys a GPT-4 model in the OpenAI Cognitive Service.                     |
+
+- Deploy these resources to Azure by running the following command:
+  ```bash
+  cd /workspaces/Workshop-Azure-AI/infrastructure
+  az deployment group create --resource-group rg-workshop --template-file template.bicep --name "deployment-$(date +%Y%m%d-%H%M%S)"
+  ```
+  > Note that this deployment could take a while. 
+
+- The deployment will likely give an error response on the OpenAI resource due to bugs in Azure. Fortunately, it's likely that the deployment did work. Run the following commands to assert your Open AI is good to go:
+  ```bash
+  OPEN_AI=$(az cognitiveservices account list --resource-group rg-workshop --query "[?kind=='OpenAI'].name" --output tsv)
+  echo $OPEN_AI
+  az cognitiveservices account deployment list --name "$OPEN_AI" --resource-group rg-workshop -o table
+  ```
+- The output should look like this: 
+  ```txt
+  Name         ResourceGroup
+  -----------  ---------------
+  gpt-4o-mini  rg-workshop
+  ```
+  **If it doesn't, please ask a proctor for assistance.**
+
+Assuming the deployment worked, your infrastructure is now ready to be used. In the next lab we will build, containerize and deploy the Application to these resources.
