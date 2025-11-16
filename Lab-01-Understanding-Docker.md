@@ -5,7 +5,7 @@ In this lab you will learn the basics about Containers and the Docker CLI.
 
 Make sure you have Visual Studio Code open. Stop the debugger if it's still running from Lab 0.
 
-Use `Ctrl+Shift+P` or `Command+Shift+P` to open the command palette and type `terminal`. Select `Create New Terminal (With Profile)` and then `bash`. 
+Use `Ctrl+Shift+P` or `Command+Shift+P` to open the command palette and type `create`. Select `Create New Terminal (With Profile)` from the list of matches and then choose the `bash` profile. 
 This should open a new terminal tab, at the bottom of your screen.
 
 ## Docker CLI basics
@@ -28,11 +28,14 @@ The running containers were put there by installing and initializing Dapr.
 - The placement and scheduler container are used by Dapr to schedule workloads.
 
 ## Running an existing container
+
 There are many container images available free to use. The simplest one is 'hello-world'. It outputs a simple message to the console and then exits.
 Fetch the container image from the default container registry (Docker Hub):
+
 ```bash
 docker pull hello-world:latest
 ```
+
 The output should look similar to this:
 ```txt
 latest: Pulling from library/hello-world
