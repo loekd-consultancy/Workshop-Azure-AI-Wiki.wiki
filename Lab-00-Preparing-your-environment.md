@@ -18,12 +18,9 @@ Go to https://github.com/loekd-consultancy/Workshop-Azure-AI to find the reposit
 
 On this page you should find a blue drop down with `<> Code` on it. Click it and select the `Codespaces` tab, followed by the button with three dots. See the red highlight in the picture below: 
 
-![](https://github.com/user-attachments/assets/68218752-b056-4225-8bd6-a6ea6ab243bf)
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/8938de6b-6346-4b82-95ba-d6bd148131ae" />
 
 Click the first menu option `+ New with options`.
-
-<img width="600"  alt="image" src="https://github.com/user-attachments/assets/4b4e9bbb-705b-4bc5-9048-ec271bfe81d9" />
-
 On the next screen create a Codespace with the following configuration:
 
 |Setting|Value|
