@@ -22,7 +22,7 @@ On this page you should find a blue drop down with `<> Code` on it. Click it and
 
 Click the first menu option `+ New with options`.
 
-<img width="985" height="599" alt="image" src="https://github.com/user-attachments/assets/4b4e9bbb-705b-4bc5-9048-ec271bfe81d9" />
+<img width="600"  alt="image" src="https://github.com/user-attachments/assets/4b4e9bbb-705b-4bc5-9048-ec271bfe81d9" />
 
 On the next screen create a Codespace with the following configuration:
 
