@@ -134,30 +134,32 @@ If you see this, everything works as expected.
 ### Examining the Prompty files
 
 Within the projects, you can find 3 very similar prompty files in the folder `src/AskVantage/Apis/ImageApi/Prompts`:
-  - The file [GenerateQuestions.local.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty) is intended to be run locally using Ollama.
-  - The file [GenerateQuestions.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.prompty) is intended to be run using Azure OpenAI.
-  - The last file [GenerateQuestions.GitHub.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty) targets models running in GitHub, which you can use with a registered account.
+  - [GenerateQuestions.local.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty) is intended to be run locally using Ollama.
+  - [GenerateQuestions.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.prompty) is intended to be run using Azure OpenAI.
+  - [GenerateQuestions.GitHub.prompty](src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty) targets models running in GitHub, which you can use with a registered account.
 
-- Open the 'local' prompty file on this location inside VS Code: `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty`
-  The file contains a few interesting sections. The most important one is the 'model' configuration. This specifies the LLM to use. We have chosen the `qwen2.5:7b` as a starting point. We define where Ollama is running the OpenAI endpoint, a token limit, and a temperature. 
-  (By playing with these parameters, we can optimize the model for the best possible answers. You can do this later, first we will make sure everything works.)
+Open the `local` prompty file on this location inside Visual Studio Code: `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.local.prompty`. The file contains a few interesting sections. The most important one is the `model` configuration. This specifies the LLM to use. We have chosen the `qwen2.5:7b` as a starting point. We define where Ollama is running an OpenAI endpoint, a token limit, and a temperature. 
+
+> ### Note:
+> 
+> By playing with these parameters, we can optimize the model for the best possible answers. You can do this later, first we will make sure everything works.
   
-  ```yaml
-    model:
-    api: chat
-    configuration:
-      type: openai
-      base_url: http://localhost:11434/v1
-      api_key: "don't need one"
+```yaml
+model:
+  api: chat
+  configuration:
+    type: openai
+    base_url: http://localhost:11434/v1
+    api_key: "don't need one"
 
-    parameters:
-      max_tokens: 3000
-      temperature: 0.2
-      model: qwen2.5:7b
-  ```
+  parameters:
+    max_tokens: 3000
+    temperature: 0.2
+    model: qwen2.5:7b
+```
 
-  The second interesting section is where the system prompt is defined and the output format is specified:
-  ```yaml
+The second interesting section is where the system prompt is defined and the output format is specified:
+```yaml
   system:
     You are an assistant that will help students learn. Students will upload text that was created by taking a photograph of a book. The text may contain typo's.
     You will create 3 relevant questions that the student will likely need to answer about the text. Also add the answers and if possible, a reference to where in the input the answer could be found.
@@ -182,68 +184,74 @@ Within the projects, you can find 3 very similar prompty files in the folder `sr
 
 
 ***
-### Known issue in Prompty Extension
 
-Sometimes the extension is a bit buggy, and it gives you error messages like this:
-```txt
-2025-10-27 15:56:01.389 [error] Error: undefined type isn't supported.
-Call Stack: Error: undefined type isn't supported.
+> ### Note: Known issue in Prompty extension
+>
+> Sometimes the Visual Studio Code extension for Prompty is a bit buggy and it gives you error messages like this:
+> ```txt
+>  2025-10-27 15:56:01.389 [error] Error: undefined type isn't supported.
+>  Call Stack: Error: undefined type isn't supported.
+>  ```
+>  In that case, wait a few seconds and try again.
+
+Ensure that the **exact** same model you downloaded is defined as the value for `model` on line 16 of your Prompty file.
+
+```yaml
+   parameters:
+     max_tokens: 3000
+     temperature: 0.2
+     model: qwen2.5:7b
 ```
-In that case, wait a few seconds and try again.
 
+There is a small `Play` button on the top right corner.
 
-***
+<img width="162" height="132" alt="image" src="https://github.com/user-attachments/assets/80b4b758-9e34-45a0-9dcb-7b669bb61b19" />
 
+Press the button to run the test prompt defined on the bottom of the file. When asked to add or edit settings, make sure to add a configuration section like this:
 
-- Ensure that the **exact** same model you downloaded is defined as the value for `model` on line 16 of your prompty file.
-   ```yaml
-     parameters:
-       max_tokens: 3000
-       temperature: 0.2
-       model: qwen2.5:7b
-   ```
-- There is a small 'play' button on the top right corner.
-  <img width="162" height="132" alt="image" src="https://github.com/user-attachments/assets/80b4b758-9e34-45a0-9dcb-7b669bb61b19" />
-  Press the button to run the test prompt defined on the bottom of the file.
-- When asked to add or edit settings, make sure to add a configuration section like this:
-  ```json
-  "prompty.modelConfigurations": [
-        {
-            "name": "Generic"
-        }
-  ```
-    <img width="442" height="179" alt="image" src="https://github.com/user-attachments/assets/c5eb9f99-9d44-483b-a4ca-db57adfb7f91" />
+```json
+"prompty.modelConfigurations": [
+  {
+    "name": "Generic"
+  }
+```
 
-  - Select that configuration on the bottom right corner.
-    <img width="312" height="85" alt="image" src="https://github.com/user-attachments/assets/a0b1eaf5-327a-4a31-8f07-743f0484e9dd" />
+<img width="442" height="179" alt="image" src="https://github.com/user-attachments/assets/c5eb9f99-9d44-483b-a4ca-db57adfb7f91" />
 
-- Keep an eye on the 'output' tab in VS Code. It should first show this:
+Select that configuration on the bottom right corner.
 
-  ```txt
-  2025-10-26 15:53:16.378 [info] Calling http://localhost:11434/v1/chat/completions
-  ```
+<img width="312" height="85" alt="image" src="https://github.com/user-attachments/assets/a0b1eaf5-327a-4a31-8f07-743f0484e9dd" />
 
-  After a while (maybe a minute), it should return output like this:
-  ```json
-  [
-    {"question": "What are the main ingredients used in making spaghetti carbonara?", "answer": "eggs, cheese, pancetta, and black pepper", "reference": "Spaghetti carbonara is a classic Italian pasta dish made with eggs, cheese, pancetta, and black pepper."},
-    {"question": "How many servings does this recipe make?", "answer": "Serves 2", "reference": "Serves 2."},
-    {"question": "What should you do after cooking the spaghetti in the skillet with guanciale and fat?", "answer": "Splash in a little pasta water to cool the pan slightly, then pour in the egg-cheese mixture and toss vigorously to coat.", "reference": "Off the heat, add spaghetti to the skillet; toss with guanciale and fat. Splash in a little pasta water to cool the pan slightly. Pour in the egg-cheese mixture and toss vigorously to coat."}
-  ]
-  ```
+Keep an eye on the `Output` tab in VS Code. It should first show this:
 
-### Using Prompty with GitHub models
+```txt
+2025-10-26 15:53:16.378 [info] Calling http://localhost:11434/v1/chat/completions
+```
+
+After a while (maybe up to a minute), it should return output like this:
+
+```json
+[
+  {"question": "What are the main ingredients used in making spaghetti carbonara?", "answer": "eggs, cheese, pancetta, and black pepper", "reference": "Spaghetti carbonara is a classic Italian pasta dish made with eggs, cheese, pancetta, and black pepper."},
+  {"question": "How many servings does this recipe make?", "answer": "Serves 2", "reference": "Serves 2."},
+  {"question": "What should you do after cooking the spaghetti in the skillet with guanciale and fat?", "answer": "Splash in a little pasta water to cool the pan slightly, then pour in the egg-cheese mixture and toss vigorously to coat.", "reference": "Off the heat, add spaghetti to the skillet; toss with guanciale and fat. Splash in a little pasta water to cool the pan slightly. Pour in the egg-cheese mixture and toss vigorously to coat."}
+]
+```
+
+## Using Prompty with GitHub models
 
 You will have noticed that the models that are running inside Ollama work, but they are quite slow. Let's see if we can use hosted models to optimize the prompt and then port that back to the local prompt later. 
 
-- Create a `.env` file with your GitHub token by running the following command:
-  ```bash
-  rm -f /workspaces/Workshop-Azure-AI/.env
-  echo "GITHUB_TOKEN=$(gh auth token)" >> /workspaces/Workshop-Azure-AI/.env
-  ```
-  The Prompty extension supports reading variables from a .env file in the repository root. By creating this file, we can run models hosted by GitHub, and send a valid security token with the call.
-- Next, open the file `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty`
-- Execute the file. You should get an answer in the 'output' tab within a few seconds.
+Create a `.env` file with your GitHub token by running the following command:
+
+```bash
+rm -f /workspaces/Workshop-Azure-AI/.env
+echo "GITHUB_TOKEN=$(gh auth token)" >> /workspaces/Workshop-Azure-AI/.env
+```
+
+The Prompty extension supports reading variables from a .env file in the repository root. By creating this file, we can run models hosted by GitHub, and send a valid security token with the call. Next, open the file `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty`
+
+Execute the file. You should get an answer in the `Output` tab within a few seconds.
 - In a new browser tab, visit the [GitHub Models page](https://github.com/marketplace/models) to see which models you can use.
 
 ### Experimenting with Prompt engineering
