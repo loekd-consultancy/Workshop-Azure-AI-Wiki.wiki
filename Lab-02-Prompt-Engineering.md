@@ -182,17 +182,14 @@ The second interesting section is where the system prompt is defined and the out
   ```
   The system prompt tells the model how to behave, what to expect, and how to answer. You can see that we've provided it with an example response in the `output` definition. The 'user' part is where a chat user would normally type their question. In this case there is no flexibility in the user input, we are always asking the same question.
 
-
-***
-
 > ### Note: Known issue in Prompty extension
->
+>  
 > Sometimes the Visual Studio Code extension for Prompty is a bit buggy and it gives you error messages like this:
 > ```txt
 >  2025-10-27 15:56:01.389 [error] Error: undefined type isn't supported.
 >  Call Stack: Error: undefined type isn't supported.
->  ```
->  In that case, wait a few seconds and try again.
+> ```
+> In that case, wait a few seconds and try again.
 
 Ensure that the **exact** same model you downloaded is defined as the value for `model` on line 16 of your Prompty file.
 
@@ -249,19 +246,23 @@ rm -f /workspaces/Workshop-Azure-AI/.env
 echo "GITHUB_TOKEN=$(gh auth token)" >> /workspaces/Workshop-Azure-AI/.env
 ```
 
-The Prompty extension supports reading variables from a .env file in the repository root. By creating this file, we can run models hosted by GitHub, and send a valid security token with the call. Next, open the file `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty`
+The Prompty extension supports reading variables from a `.env` file in the repository root. By creating this file, we can run models hosted by GitHub, and send a valid security token with the call. Next, open the file `src/AskVantage/Apis/ImageApi/Prompts/GenerateQuestions.GitHub.prompty`
 
-Execute the file. You should get an answer in the `Output` tab within a few seconds.
-- In a new browser tab, visit the [GitHub Models page](https://github.com/marketplace/models) to see which models you can use.
+Execute the GitHub specific Prompty file. You should get an answer in the `Output` tab within a few seconds. In a new browser tab, visit the [GitHub Models page](https://github.com/marketplace/models) to see which models you can use.
 
-### Experimenting with Prompt engineering
+## Experimenting with Prompt engineering
+
 You will now make some changes to the prompt file and observe changes in the model's behavior.
 
 - In the Prompty file, change the temperature from 0.2 into 1.0 and run the prompt. The output should have the same structure, but if you read the output questions, there's a good chance that they are not directly related to the text, like this:
+
 ```json
 {"question": "What makes carbonara different to other pasta dishes?", "answer": "no cream", "reference": "Classic carbonara: no cream, garlic, onion, or butter."},
 ```
-> Note that if you increase the temperature to 2.0, you will get random data as output. Give that a try too.
+
+> ### Note: 
+>  
+> If you increase the temperature to 2.0, you will get random data as output. Give that a try too.
 
 The model has used more creativity while answering. The risk here is that it will invent new 'facts' about the text. This is undesirable in this case. 
 - Put the temperature to 0.0, run the prompt and see the differences. The questions and answers should be more factual, like this:
@@ -275,43 +276,28 @@ The model has used more creativity while answering. The risk here is that it wil
 
 ## Key learning points
 
-### Temperature Effects:
-- 0.0-0.3: Very consistent, factual outputs (good for structured data)
-- 0.4-0.7: Balanced creativity and consistency
-- 0.8-1.5: More creative but less predictable (can break JSON format)
+Optimal settings for your use case:
 
-### Top_p Effects:
-- 0.05-0.2: Very conservative, predictable outputs (excellent for structured JSON)
-- 0.2-0.5: Balanced creativity while maintaining format compliance
-- 0.5-0.9: More creative question phrasing, may occasionally break format
-- 0.9-1.0: Maximum creativity, higher risk of format violations
-
-Interaction with Temperature:
-- Low temp + Low top_p: Maximum consistency, minimal variation
-- Low temp + High top_p: Slightly more creative while staying factual
-- High temp + Low top_p: Controlled creativity within narrow token selection
-- High temp + High top_p: Maximum creativity, highest format risk
-
-Optimal Settings for Your Use Case:
 - Production: temperature: 0.2-0.4, top_p: 0.1-0.3
 - Controlled creative: temperature: 1.2, top_p: 0.2
 - Creative: temperature: 0.7-1.0, top_p: 0.5-0.8
 
-### Model Differences:
-- GPT-4o-mini: Generally better at following JSON format constraints, faster responses
-- Meta Llama 3.1: More creative responses, may need stronger prompts for structured output
+Model differences:
 
-### Prompt Engineering Tips:
+- GPT-4o-mini: Generally better at following JSON format constraints, faster responses
+- Meta Llama 3.1: More creative responses, but may need stronger prompts for structured output
+
+Prompt engineering tips:
+
 - Be specific about format requirements
 - Use system messages to set role and constraints
 - Provide examples of desired output
 - Use clear, unambiguous instructions
 - Test with different temperature settings
 
-
 ## Bonus
 A really nice way to quickly test multiple models, with different settings is to use the GitHub playground.
-You can find it [here](https://github.com/marketplace/models/azure-openai/gpt-5/prompt)
-- Click on 'Playground'
-- Fill out the system prompt, user prompt, input text variable, and click 'run'.
-- Open the sliders pop-up to experiment with temperature, etc.
+You can find it [here](https://github.com/marketplace/models/azure-openai/gpt-4-1/prompt).
+
+The `Playground` for a GPT 4.1 model opens. Fill out the system prompt, user prompt, input text variable, and click `Run`.
+Open the sliders pop-up at the top of the playground to experiment with temperature and other model parameters. You can also select a different model in the top left dropdown. The parameters might be different depending on the type of model.
