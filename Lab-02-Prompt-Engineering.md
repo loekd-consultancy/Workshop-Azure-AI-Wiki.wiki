@@ -28,7 +28,7 @@ Open the file `/workspaces/Workshop-Azure-AI/src/AskVantage/Aspire/AskVantage.Ap
 
 On startup the AppHost first injects environment variables to make the Aspire dashboard work inside Codespaces, such as binding the ASP.NET Core server to `http://localhost:18888` and allowing unsecured transport. 
 
-Next, the AppHost adds a Redis container with a persistent lifetime and configures a Dapr state store that will use Redis. A local Ollama container is registered so the Image API can interact with the large‑language model and ask it to generate questions. The builder also pulls secrets like the OpenAI keys from configuration. Finally, the builder registers the ImageApi project (with a Dapr sidecar and environment variables) and the Frontend project. The call to Build().Run() starts everything. 
+Next, the AppHost adds a Redis container with a persistent lifetime and configures a Dapr state store that will use Redis. A local Ollama container is registered so the Image API can interact with the large‑language model and ask it to generate questions. The builder also pulls secrets like the OpenAI keys from configuration. Finally, the builder registers the ImageApi project (with a Dapr sidecar and environment variables) and the Frontend project. The call to `Build().Run()` starts everything. 
 
 The result of this set‑up is an API that can talk to OCR and a local LLM, accompanied by a Blazor Frontend, wired together automatically.
 
@@ -62,25 +62,30 @@ In the left hand side menu, open `Run and Debug` again (or press `Ctrl+Shift+D` 
 This should run the frontend, the api and its dependencies.
 The next step is to have a look at the Aspire dashboard, which is very useful to see if everything has started up properly.
 
-- Open the Command Palette by pressing `CTRL+SHIFT+P` or `COMMAND+SHIFT+P`.
-- Type 'ports' and select 'Ports: Focus on Ports View' and press the Enter/Return key.
-- In the Ports view, select the process running at port 18888 and click on the 'globe' icon.
-  <img width="1306" height="214" alt="image" src="https://github.com/user-attachments/assets/2cace921-bc02-40c0-add5-7d566d84f768" />
-- This should open the Aspire Dashboard in a new browser tab.
-  <img width="1912" height="721" alt="image" src="https://github.com/user-attachments/assets/887df215-4621-472e-89a2-36468a8c3bb0" />
+From the `Ports` view, select the process running at port 18888 and click on the globe icon.
 
-- Check if your dashboard looks like the image above. Make sure all services are up and running. Note that the 'questiongenerator' service in the image is 'starting' and not 'running'. It can take a few minutes to start this service for the first time.
+<img width="900" src="https://github.com/user-attachments/assets/2cace921-bc02-40c0-add5-7d566d84f768" />
 
-  <img width="1912" height="307" alt="image" src="https://github.com/user-attachments/assets/ff31ea44-68d3-4920-93c3-34f00461d162" />
+This should open the Aspire Dashboard in a new browser tab.
 
-- Once your 'questiongenerator' service is running, go back to the 'Ports' tab inside VS Code and open up the Frontend at port 5223, by selecting it and clicking on the 'globe' icon. 
-- Test the App by uploading an image, and generating some questions. As we are now using a local LLM, it can take a minute or two before you get back an answer. This is because we're using a GitHub CodeSpace with little power.
-- After a while, you should see one or more questions similar to this:
-  <img width="1546" height="994" alt="image" src="https://github.com/user-attachments/assets/ce09428c-cae8-4fb4-b17c-6c14813d86e0" />
+<img width="900" src="https://github.com/user-attachments/assets/887df215-4621-472e-89a2-36468a8c3bb0" />
+
+Check if your dashboard looks like the image above. Make sure all services are up and running. Note that the `questiongenerator` service in the image is 'starting' and not 'running'. It can take a few minutes to start this service for the first time.
+
+<img width="900" src="https://github.com/user-attachments/assets/ff31ea44-68d3-4920-93c3-34f00461d162" />
+
+Once the question generator service is running, go back to the 'Ports' tab inside Visual Studio Code and open up `Frontend` at port 5223. 
+
+Test the App by uploading an image, and generating some questions. As we are now using a local LLM, it can take a minute or two before you get back an answer. This is because we're using a GitHub Codespace with limited compute power.
+
+After a while, you should see one or more questions similar to this:
+
+<img width="900" src="https://github.com/user-attachments/assets/ce09428c-cae8-4fb4-b17c-6c14813d86e0" />
 
 Make sure to leave the project running for the next steps!
 
-## Running the prompty file
+## Running Prompty files
+
 In this chapter you will learn how to work with Prompty files in multiple scenarios.
 
 ### Pull and test the model
