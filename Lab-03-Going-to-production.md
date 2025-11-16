@@ -313,8 +313,7 @@ This gives you a lot of flexibility when moving to production.
 
 The next step is to create infrastructure in Azure for the entire application. This will involve using services for compute, state, container image storage, logs storage, security and more. 
 
-### Azure Resources
-- Open the file `infrastructure/template.bicep` and examine the Azure resources it defines:
+Open the file `infrastructure/template.bicep` and examine the Azure resources it defines:
 
 | **Resource Name**          | **Type**                                      | **Purpose**                                                                 |
 |----------------------------|-----------------------------------------------|-----------------------------------------------------------------------------|
@@ -331,20 +330,25 @@ The next step is to create infrastructure in Azure for the entire application. T
 | `cognitiveOCR`             | `Microsoft.CognitiveServices/accounts`       | Creates a Computer Vision Cognitive Service for OCR capabilities.          |
 | `openAIMiniDeployment`     | `Microsoft.CognitiveServices/accounts/deployments` | Deploys a GPT-4 model in the OpenAI Cognitive Service.                     |
 
-- Deploy these resources to Azure by running the following command:
+Deploy these resources to Azure by running the following command:
+
   ```bash
   cd /workspaces/Workshop-Azure-AI/infrastructure
   az deployment group create --resource-group rg-workshop --template-file template.bicep --name "deployment-$(date +%Y%m%d-%H%M%S)"
   ```
-  > Note that this deployment could take a while. 
 
-- The deployment will likely give an error response on the OpenAI resource due to bugs in Azure. Fortunately, it's likely that the deployment did work. Run the following commands to assert your Open AI is good to go:
+> Note: this deployment could take a while. A good time to take a break or interact with another workshop participant.
+
+The deployment will likely give an error response on the OpenAI resource due to bugs in Azure. Fortunately, it's likely that the deployment did work. Run the following commands to assert your Open AI is good to go:
+
   ```bash
   OPEN_AI=$(az cognitiveservices account list --resource-group rg-workshop --query "[?kind=='OpenAI'].name" --output tsv)
   echo $OPEN_AI
   az cognitiveservices account deployment list --name "$OPEN_AI" --resource-group rg-workshop -o table
   ```
-- The output should look like this: 
+
+The output should look like this: 
+
   ```txt
   Name         ResourceGroup
   -----------  ---------------
@@ -352,4 +356,4 @@ The next step is to create infrastructure in Azure for the entire application. T
   ```
   **If it doesn't, please ask a proctor for assistance.**
 
-Assuming the deployment worked, your infrastructure is now ready to be used. In the next lab we will build, containerize and deploy the Application to these resources.
+Assuming the deployment worked, your infrastructure is now ready to be used. In the next lab you will build, containerize and deploy the AskVantage application to these new Azure resources.
