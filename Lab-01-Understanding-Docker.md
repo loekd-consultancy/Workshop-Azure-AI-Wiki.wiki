@@ -60,13 +60,13 @@ This message shows that your installation appears to be working correctly.
 If you see error messages, please ask for help from a proctor.
 
 ## Running a web server
-Just seeing 'hello world' on your screen is nice, but not very useful. The next step is to run a containerized web server (NGINX) and connect it to your machine's network adapter so you can access it.
 
-The process is similar as before, fetch and run the container. This time we will allow the `run` command to do the fetching automatically. Also, we will provide a port mapping from your **l**aptop (left) to the **r**emote container (right) using the `-p 8080:80` argument. This maps the left hand port on your machine to the container port. The `-d` argument runs the container in detached mode, so it won't block your terminal. The `--name nginx` argument creates a named container, which is optional, but makes it easier to interact with it later on.
+Just seeing 'hello world' on your screen is nice, but not very useful. Containers are capable of running workloads on your machine without requiring any setup. Let's run a containerized web server (Nginx) and connect it to your machine's network adapter so you can access it.
 
-### Run NGINX
+The process is similar as before: fetch and run the container. This time we will allow the `run` command to do the fetching automatically. Also, we will provide a port mapping from your **l**aptop (left) to the **r**emote container (right) using the `-p 8080:80` argument. This maps the left hand port on your machine to the container port. The `-d` argument runs the container in detached mode, so it won't block your terminal. The `--name nginx` argument creates a named container, which is optional, but makes it easier to interact with it later on.
 
-Run the following command:
+Run the following command to start an Nginx server instance with the name `nginx`:
+
 ```bash
 docker run -d -p 8080:80 --name nginx nginx:latest
 ``` 
@@ -87,11 +87,14 @@ Status: Downloaded newer image for nginx:latest
 ce5d627ef786b1e4ea338f8406fec7782a559df742b608ae31729281602904ad
 ```
 
-### View NGINX logs
-Run the following command to view the NGINX logs:
+This has started the Nginx container with a unique identifier `ce5d627ef786b1e4ea338f8406fec7782a559df742b608ae31729281602904ad`. This identifier will be different in your case.
+
+You can view the logs of a running container by referring to its name (`ngnix` in this case) or by specifying a unique part of the container id (for example `ce5`). View the Nginx logs with this command:
+
 ```bash
 docker logs nginx
 ```
+
 The output should look like this:
 ```txt
 /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
@@ -114,41 +117,43 @@ The output should look like this:
 2025/10/07 09:13:41 [notice] 1#1: start worker process 31
 2025/10/07 09:13:41 [notice] 1#1: start worker process 32
 ```
-This command is very useful when a container fails to start. Very often, it will show you what you need to correct, or at least provide something that you can use in a search engine to get help.
 
-### Custom port forwarding
-You should now be able to go to the 'Ports' tab, next to the 'Terminal' tab in VS Code, and add a port mapping.
+Viewing logs is very useful when a container fails to start. Very often, it will show you what you need to correct, or at least provide something that you can use in a search engine to get help.
+
+## Custom port forwarding
+
+You should now be able to go to the `Ports` tab in Visual Studio Code, and add a port mapping.
+
 <img width="543" height="214" alt="image" src="https://github.com/user-attachments/assets/c604ec40-15f6-4675-b111-e57ad7510494" />
 
-- Click on 'Add Port'
-- Type '8080'
-- Press enter to create the port forward.
-- Click on the 'globe' icon next to the port in the list, to open a new browser tab that shows NGINX running.
-- This should show a page similar to this:
-  <img width="543" height="214" alt="image" src="https://github.com/user-attachments/assets/cb98fa27-d521-45a3-bcd3-80ec9f71bcd1" />
+Click on 'Add Port' and type `8080`. Press enter to create the port forward. Next, click on the 'globe' icon next to the port in the list, to open a new browser tab that shows Nginx running.
+
+This should show a page similar to this:
+
+<img width="543" height="214" alt="image" src="https://github.com/user-attachments/assets/cb98fa27-d521-45a3-bcd3-80ec9f71bcd1" />
 
 ## Stopping a running container
-To stop the NGINX container and remove it, run the following command:
+
+To stop the Nginx container and remove it, run the following command:
+
 ```bash
 docker rm -f nginx
 ```
+
 If you just want to stop a running container, and be able to start it up later that is also possible.
-Run a new NGINX container:
+
+Run, stop and restart new Nginx container with these commands:
+
 ```bash
 docker run -d -p 8080:80 --name nginx nginx:latest
-```
-Stop it:
-```bash
 docker stop nginx
-```
-And start it again:
-```bash
 docker start nginx
 ```
+
 > Note that because we are starting an existing container, we don't need to provide any additional arguments, like port mappings.
 
-
 ## Building a container image
+
 In this chapter, you will build a custom container image for the Fronten, store it locally and run it.
 
 - Navigate to the Frontend project and examine the contents of the directory:
