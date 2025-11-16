@@ -57,7 +57,7 @@ Click on the 'globe' icon next to 'imageapi-http' to open the API in a new brows
 
 Press the blue 'GET' button to invoke the endpoint: `/api/Question` and click 'Try it out'. Next, click 'Execute'. If all goes well, Visual Studio Code should halt execution on line 28 of the API controller.
 
-<img width="800" src="https://github.com/user-attachments/assets/3ba28dfe-ef12-4670-9d89-e05746e33fe3" />
+<img width="800" src="https://github.com/user-attachments/assets/57078392-1d33-40ac-8401-962d40c6b091" />
 
 The final things to know are for troubleshooting and cost saving purposes.
 
