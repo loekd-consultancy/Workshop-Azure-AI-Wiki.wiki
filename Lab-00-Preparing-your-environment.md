@@ -59,6 +59,10 @@ Press the blue `GET` button to invoke the endpoint: `/api/Question` and click `T
 
 <img width="800" src="https://github.com/user-attachments/assets/57078392-1d33-40ac-8401-962d40c6b091" />
 
+This implies that everything is working correctly. Stop the debugging session by clicking on the stop button of the debugger at the top of the screen.
+
+<img width="600" src="https://github.com/user-attachments/assets/8b03c353-d1b1-46a9-94ae-76b47c85f535" />
+
 The final things to know are for troubleshooting and cost saving purposes.
 
 ## Operations
