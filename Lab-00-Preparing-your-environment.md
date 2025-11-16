@@ -18,7 +18,7 @@ Go to https://github.com/loekd-consultancy/Workshop-Azure-AI to find the reposit
 
 On this page you should find a blue drop down with `<> Code` on it. Click it and select the `Codespaces` tab, followed by the button with three dots. See the red highlight in the picture below: 
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/8938de6b-6346-4b82-95ba-d6bd148131ae" />
+<img width="400" src="https://github.com/user-attachments/assets/8938de6b-6346-4b82-95ba-d6bd148131ae" />
 
 Click the first menu option `+ New with options`.
 On the next screen create a Codespace with the following configuration:
@@ -55,7 +55,7 @@ On the bottom of your screen, there should be a tab named 'Ports'. During debugg
 
 Click on the 'globe' icon next to 'imageapi-http' to open the API in a new browser tab. It should indicate that the page cannot be found. This is expected behavior. In the address bar, append '/swagger' to the url to open the SwaggerUI user interface, that allows you to explore the API operations that are available. 
 
-Press the blue 'GET' button to invoke the endpoint: `/api/Question` and click 'Try it out'. Next, click 'Execute'. If all goes well, Visual Studio Code should halt execution on line 28 of the API controller.
+Press the blue `GET` button to invoke the endpoint: `/api/Question` and click `Try it out`. Next, click `Execute`. If all goes well, Visual Studio Code should halt execution on line 28 of the API controller.
 
 <img width="800" src="https://github.com/user-attachments/assets/57078392-1d33-40ac-8401-962d40c6b091" />
 
