@@ -3,19 +3,19 @@
 In this lab you will learn how to create and optimize your model prompts using the 'Prompty' extension of VS Code.
 
 ## Prerequisites
-AI models can quickly become expensive when a lot of people use them together. To save on costs, we will start with using a local LLM to build a prompt that works well for the application. The same prompt can later be used in Azure with Azure OpenAI when going to production.
+AI models can quickly become expensive when a lot of people use them together. To save on costs, we will start with using a local large language model (LLM) to build a prompt that works well for the application. The same prompt can later be used in Azure with Azure OpenAI and Azure AI Foundry when going to production.
 
-To run the Frontend app locally, it will need an API to run as well, and the API needs to have access to the LLM. On top of that, the API will need access to the Azure OCR service. 
+To run the Frontend app locally, you will need the backend API to run as well. This API needs to have access to the LLM model. On top of that, the API will need access to the Azure Computer vision service that offers OCR functionality.
 
 > Note that you could run an OCR service locally as well, but in this case we will not be doing this.
 
-Download the prepared test images here: 
-https://github.com/loekd-consultancy/Workshop-Azure-AI/tree/main/src/AskVantage/Apis/ImageApi/Pictures
+You can test the Askvantage solution yourself by using pictures that contain text. You are free to use your own or download the prepared test images from this location: [Test pictures](https://github.com/loekd-consultancy/Workshop-Azure-AI/tree/main/src/AskVantage/Apis/ImageApi/Pictures)
 
-> Note that you can also use your own image if you want, ensure they contain a **single** column of text.
+> Note: If you are going to use your own image, ensure they contain a **single** column of text.
 
-### .NET Aspire
-.NET Aspire is a tool that will help you run a local development environment in seconds. New developers joining the team can simply pull the repo and run the project. Aspire will take care of the dependencies and connections. For instance, it will configure the frontend so it's able to find the Image API. 
+## Aspire
+
+Aspire is a tool that will help you run a local development environment in seconds. New developers joining the team can simply pull the repo and run the project. Aspire will take care of the dependencies and connections. For instance, it will configure the frontend so it's able to find the Image API. 
 Also, it will configure the API with connection strings to the OCR service in Azure and the locally running LLM. It will even run this LLM for you. It will use a container to do so. The container will run a tool called [Ollama](https://ollama.com). 
 
 ### Ollama
