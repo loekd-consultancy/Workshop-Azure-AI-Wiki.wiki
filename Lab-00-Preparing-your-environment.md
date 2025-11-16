@@ -37,34 +37,34 @@ GitHub Codespaces is a cloud development environment that clones your repository
 
 This Codespace has been configured specifically for the workshop. It contains all the tools you will need to do the labs later.
 If you are wondering how we did this, examine the `devcontainer.json` file from the solution root: `.devcontainer/devcontainer.json`.
-It has `features` that are scripts executed after the container was created. It has assigned named ports, so you can recognize them during debugging. Finally, it has added some extensions to editor to simplify development.
+It has `features` that are packaged scripts executed after the container was created. It has assigned named ports, so you can recognize them during debugging. Finally, it has added some extensions to editor to simplify development.
 
 ### Building and debugging
 Get acquainted with your CodeSpace by building and running the solution we have prepared for you.
-- First, open the file 'src/AskVantage/Apis/ImageApi/Controllers/QuestionController.cs' and click left of line number 28, to place a breakpoint in the code. It should appear as a red dot. This is the place where execution will halt, when we use this API to fetch persisted questions later.
 
-- In the menu on the left hand side, select the 'play' button with a gear icon to open the 'Run and Debug' menu. 
-  <img width="1146" height="685" alt="image" src="https://github.com/user-attachments/assets/1b7f0a8a-86a1-4627-88b7-26c863597c8f" />
-- Select 'Debug AppHost' in the dropdown menu.
-  <img width="1146" height="685" alt="image" src="https://github.com/user-attachments/assets/3f7a2228-d9e3-40de-ba49-1800c1b767e3" />
-- Press the 'play' button to the left of the dropdown to start debugging.
+First, open the file `src/AskVantage/Apis/ImageApi/Controllers/QuestionController.cs` and click left of line number 28, to place a breakpoint in the code. It should appear as a red dot. This is the place where execution will halt, when we use this API to fetch persisted questions later.
+
+In the menu on the left hand side, select `Ctrl+Shift+D` on Windows and Linux or `Command+Shift+D` on MacOS to select the `Run and Debug` menu. Select 'Debug AppHost' in the dropdown menu. Press the 'play' button to the left of the dropdown to start debugging.
+
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/ef5b28d2-f1c5-4137-96ae-3d9773cc5d59" />
 
 ### Network ports
-On the bottom of your screen, there should be a tab named 'Ports'. During debugging, these ports will be mapped to apps running inside your CodeSpace environment. 
-<img width="1769" height="577" alt="image" src="https://github.com/user-attachments/assets/a8dc29be-c8fc-4ef5-868b-9c21ae6322b1" />
-- Click on the 'globe' icon next to 'imageapi-http' to open the API in a new browser tab. It should indicate that the page cannot be found. This is ok.
-- In the address bar, append '/swagger' to the url to open the Swagger user interface, that allows you to explore the API operations that are available. 
-- Press the blue 'GET' button to invoke the endpoint: `/api/Question`
-- Click 'Try it out'
-- Click 'Execute' 
-  <img width="1451" height="597" alt="image" src="https://github.com/user-attachments/assets/01face68-c2aa-453f-b786-7dcd49643aa0" />
-- If all goes well, VS Code should halt execution on line 28 of the API controller.
-  <img width="826" height="478" alt="image" src="https://github.com/user-attachments/assets/7b1c05eb-a39a-4bfb-8dc2-3cd78fda3c24" />
+On the bottom of your screen, there should be a tab named 'Ports'. During debugging, these ports will be mapped to apps running inside your Codespace environment. 
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/95cee08e-22c3-4ca5-b027-994bd74be563" />
+
+Click on the 'globe' icon next to 'imageapi-http' to open the API in a new browser tab. It should indicate that the page cannot be found. This is expected behavior. In the address bar, append '/swagger' to the url to open the SwaggerUI user interface, that allows you to explore the API operations that are available. 
+
+Press the blue 'GET' button to invoke the endpoint: `/api/Question` and click 'Try it out'. Next, click 'Execute'. If all goes well, Visual Studio Code should halt execution on line 28 of the API controller.
+
+<img width="800" src="https://github.com/user-attachments/assets/3ba28dfe-ef12-4670-9d89-e05746e33fe3" />
 
 The final things to know are for troubleshooting and cost saving purposes.
 
-### Operations
-- If you run into an issue with your CodeSpace, sometimes it helps to rebuild the container. Press `CTRL+SHIFT+P` or `COMMAND+SHIFT+P` on MacOs to open the command pallete. Type 'Codespaces: Rebuild Container' to rebuild. Your code changes won't be lost, so it's safe to do this.
-- Running a CodeSpace costs money, once your monthly free credits have been used you will be charged. To minimize costs, shut down the CodeSpace if you are not using it. File changes will not be lost.
+## Operations
+
+If you run into an issue with your Codespace, sometimes it helps to rebuild the container. Press `Ctrl+Shift+P` in Windows and Linux or `Command+Shift+P` on MacOS to open the command pallete. Type 'Codespaces: Rebuild Container' to rebuild. Your code changes won't be lost, so it's safe to do this.
+
+Running a Codespace costs money. Once your monthly free credits have been used you will be charged. To minimize costs, shut down the Codespace if you are not using it. Your file changes will not be lost until the Codespace is actually deleted. Make sure to commit and push your code changes regularly.
 
 That's it, you now have a basic understanding of GitHub Codespaces!
