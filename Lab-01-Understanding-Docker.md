@@ -1,22 +1,25 @@
 # Understanding Docker
 In this lab you will learn the basics about Containers and the Docker CLI. 
 
-## Terminal
-- Make sure you have VS Code open. Stop the debugger if it's running.
-- Use `CTRL+SHIFT+P` or `COMMAND+SHIFT+P` to open the command palette.
-- Type 'terminal' 
-- Select 'Create New Terminal (With Profile)'
-- Select 'bash'
+## Open a new terminal session and
 
+Make sure you have Visual Studio Code open. Stop the debugger if it's still running from Lab 0.
+
+Use `Ctrl+Shift+P` or `Command+Shift+P` to open the command palette and type `terminal`. Select `Create New Terminal (With Profile)` and then `bash`. 
 This should open a new terminal tab, at the bottom of your screen.
 
 ## Docker CLI basics
 
-- Use the following command to see running containers:
+The GitHub Codespace has Docker tooling installed allowing you to use the `docker` CLI command to interact with the containers, images and compositions in the Codespace.
+
+Use the following command to see running containers:
+
 ```bash
 docker ps
 ```
+
 Even though you haven't started any yourself, there are some running containers. The output should look similar to this:
+
 <img width="743" height="214" alt="image" src="https://github.com/user-attachments/assets/7cb356e2-3773-4222-9480-7e24460cdd8a" />
 
 The running containers were put there by installing and initializing Dapr.
