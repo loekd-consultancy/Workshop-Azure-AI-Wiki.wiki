@@ -154,21 +154,20 @@ docker start nginx
 
 ## Building a container image
 
-In this chapter, you will build a custom container image for the Fronten, store it locally and run it.
+In this chapter, you will build a custom container image for the frontend of our workshop application, store it locally and run it.
 
-- Navigate to the Frontend project and examine the contents of the directory:
+Navigate to the Frontend project and examine the contents of the directory:
+
 ```bash
-cd /workspaces/Workshop-Azure-AI/src/AskVantage/AskVantage.Frontend
-ls
+ls /workspaces/Workshop-Azure-AI/src/AskVantage/AskVantage.Frontend
 ```
 
 The output should be similar to this:
 ```txt
 appsettings.Development.json  appsettings.json  AskVantage.Frontend.csproj  bin  Components  Dockerfile  obj  Program.cs  Properties  Services  wwwroot
 ```
-One of the files is named 'Dockerfile'. We will be using this file to build a local container image that contains the Frontend project.
 
-The command to do this is `docker build`, but we need to make sure it's run from the correct directory, so the Frontend project's dependency 'AskVantage.Frontend.Client' is also available to the Docker daemon and put into the image.
+One of the files is named `Dockerfile` describing the build process for the frontend container image. The command `docker buildx build` will create a local images file. You need to provide the location of the `Dockerfile` as the `-f` argument. Also, you must set the right context, so the Frontend project's dependency 'AskVantage.Frontend.Client' is also available to the Docker daemon when building the image. This is the last argument of the build command and is `.` for the current directory.
 
 Move to the 'src' directory and build the container image:
 
