@@ -16,26 +16,29 @@ You can test the Askvantage solution yourself by using pictures that contain tex
 ## Aspire
 
 Aspire is a tool that will help you run a local development environment in seconds. New developers joining the team can simply pull the repo and run the project. Aspire will take care of the dependencies and connections. For instance, it will configure the frontend so it's able to find the Image API. 
-Also, it will configure the API with connection strings to the OCR service in Azure and the locally running LLM. It will even run this LLM for you. It will use a container to do so. The container will run a tool called [Ollama](https://ollama.com). 
+Also, it will configure the API with connection strings to the OCR service in Azure and the locally running LLM. It will even run this LLM for you by using a container with a tool called [Ollama](https://ollama.com). 
 
-### Ollama
-Ollama is a lightweight runtime that lets you run large language models (LLM's) locally with simple `ollama run` commands. In this lab, Aspire will start Ollama inside a container, pull a compatible model (e.g., Llama 3), and expose its HTTP API so the Image API can talk to it.
+## Ollama
 
-### Launching the app
-- Open the file `/workspaces/Workshop-Azure-AI/src/AskVantage/Aspire/AskVantage.AppHost/Program.cs` and examine the code that wires everything up.  
+Ollama is a lightweight runtime that lets you run large language models (LLM's) locally with simple `ollama run` commands. In this lab, Aspire will start Ollama inside a container, pull a compatible model (e.g., Llama 3), and expose its HTTP endpoint so the Image API can talk to it.
 
-When the AppHost runs it first injects a few environment variables to make the dashboard work inside CodeSpaces, such as binding the ASP.NET Core server to http://localhost:18888 and allowing unsecured transport. 
+## Launching the app
 
-It then adds a Redis container with a persistent lifetime and configures a Dapr state store that will use Redis. A local Ollama container is registered so the Image API can ask a large‑language model questions, and the builder pulls secrets like the OpenAI keys from configuration.
+Open the file `/workspaces/Workshop-Azure-AI/src/AskVantage/Aspire/AskVantage.AppHost/Program.cs` and examine the startup code that wires everything together.
 
-Finally, the builder registers the ImageApi project (with a Dapr sidecar and environment variables) and the Frontend project, it then calls Build().Run() to start everything. 
-Thanks to this set‑up, you get an API that can talk to OCR and a local LLM, plus a Blazor Frontend, all wired together automatically.
+On startup the AppHost first injects environment variables to make the Aspire dashboard work inside Codespaces, such as binding the ASP.NET Core server to `http://localhost:18888` and allowing unsecured transport. 
 
-#### Configuration
-Make sure the AppHost is configured to run Ollama locally.
-- Open the file `/workspaces/Workshop-Azure-AI/src/AskVantage/Aspire/AskVantage.AppHost/appsettings.json`
-- Ensure the content looks like this, replace the configuration file's content if needed:
-  ```json
+Next, the AppHost adds a Redis container with a persistent lifetime and configures a Dapr state store that will use Redis. A local Ollama container is registered so the Image API can interact with the large‑language model and ask it to generate questions. The builder also pulls secrets like the OpenAI keys from configuration. Finally, the builder registers the ImageApi project (with a Dapr sidecar and environment variables) and the Frontend project. The call to Build().Run() starts everything. 
+
+The result of this set‑up is an API that can talk to OCR and a local LLM, accompanied by a Blazor Frontend, wired together automatically.
+
+## Configuration
+
+Let's make sure the AppHost is configured to run Ollama locally.
+
+Open the file `/workspaces/Workshop-Azure-AI/src/AskVantage/Aspire/AskVantage.AppHost/appsettings.json`
+Ensure the content looks like this, replace the configuration file's content if needed:
+```json
   {
     "Logging": {
       "LogLevel": {
@@ -50,13 +53,11 @@ Make sure the AppHost is configured to run Ollama locally.
       "ApiKey": "NotNeeded"
     }
   }
-  ```
-  > Note that the 'Open
-#### Debug the project
+```
 
-- In the left hand side menu, open 'Run and Debug' (or press `CTRL+SHIFT+D` or `COMMAND+SHIFT+D`).
-- In the dropdown on top, select the 'Debug AppHost' launch profile.
-- Press the 'Play' button to the left of that dropdown menu, to launch the Application.
+## Debugging the project
+
+In the left hand side menu, open `Run and Debug` again (or press `Ctrl+Shift+D` or `Command+Shift+D`). Next, in the dropdown on top, select the `Debug AppHost` launch profile and press the 'Play' button to launch the application.
 
 This should run the frontend, the api and its dependencies.
 The next step is to have a look at the Aspire dashboard, which is very useful to see if everything has started up properly.
