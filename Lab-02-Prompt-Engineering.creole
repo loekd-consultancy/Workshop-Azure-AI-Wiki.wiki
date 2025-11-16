@@ -70,11 +70,11 @@ This should open the Aspire Dashboard in a new browser tab.
 
 <img width="900" src="https://github.com/user-attachments/assets/887df215-4621-472e-89a2-36468a8c3bb0" />
 
-Check if your dashboard looks like the image above. Make sure all services are up and running. Note that the `questiongenerator` service in the image is 'starting' and not 'running'. It can take a few minutes to start this service for the first time.
+Check if your dashboard looks like the image above. Make sure all services are up and running. Note that the `questiongenerator` service in the image is `starting` and not `running`. It can take a few minutes to start this service for the first time.
 
 <img width="900" src="https://github.com/user-attachments/assets/ff31ea44-68d3-4920-93c3-34f00461d162" />
 
-Once the question generator service is running, go back to the 'Ports' tab inside Visual Studio Code and open up `Frontend` at port 5223. 
+Once the question generator service is running, go back to the `Ports` tab inside Visual Studio Code and open up `Frontend` at port 5223. 
 
 Test the App by uploading an image, and generating some questions. As we are now using a local LLM, it can take a minute or two before you get back an answer. This is because we're using a GitHub Codespace with limited compute power.
 
@@ -86,20 +86,34 @@ Make sure to leave the project running for the next steps!
 
 ## Running Prompty files
 
-In this chapter you will learn how to work with Prompty files in multiple scenarios.
+In this chapter you will learn how to work with Prompty files in multiple scenarios. The Prompty files capture the prompts, model and its parameters so they can be tested.
 
 ### Pull and test the model
 
-The first step is to ensure that the LLM you want to work with is pulled into the Ollama container.
-The following command downloads the model if needed. 
+The first step is to ensure that the LLM model you want to use is pulled into the Ollama container. You will need to find the name of this container by running the following command:
 
-- Check the 'ports' tab in VS Code to get the port number of the questiongenerator container that is running on your CodeSpace. Replace the port number if needed.
-- Download the model
-   ```bash
-   curl -X POST http://localhost:11434/api/pull -d '{"name": "qwen2.5:7b"}'
-   ```
+```
+docker ps | grep questiongenerator
+```
 
-- After the download completes, run this command to test the model:
+The name will have a random part, such as `questiongenerator-1869ba91`. Use the name in the following command by replacing the random number after `questiongenerator`:
+
+```
+docker exec -it questiongenerator-1869ba91 ollama pull llama3.2:1b
+```
+
+This `docker exec` command executes the Ollama CLI statement `ollama pull llama3.2:1b` inside the container.
+
+An alternative to interacting with the local Ollama service inside the container is through its API. Check the `Ports` tab in Visual Studio Code to get the port number of the question generator container that is running in your Codespace. 
+
+You can use the Ollama API to download another model by issuing a POST request with this command:
+
+```bash
+curl -X POST http://localhost:11434/api/pull -d '{"name": "qwen2.5:7b"}'
+```
+
+After the download completes, run this command to test the model:
+
 ```bash
 curl -X POST http://localhost:11434/v1/chat/completions \
   -H "Content-Type: application/json" \
