@@ -1,7 +1,8 @@
 # Understanding Docker
-In this lab you will learn the basics about Containers and the Docker CLI. 
 
-## Open a new terminal session and
+In this lab you will learn the basics about containers and the Docker CLI.
+
+## Open a new terminal session
 
 Make sure you have Visual Studio Code open. Stop the debugger if it's still running from Lab 0.
 
@@ -182,25 +183,25 @@ This is a multi-stage Dockerfile that first copies the files to the 'base' image
 
 If all is well, you should now have a local container image with a compiled version of the Frontend project.
 
-### Running the Frontend as a container
+## Running frontend as a container
 
-- In a terminal, type the following command to run a container with the Frontend app.
+In a terminal, type the following command to run a container with the Frontend app.
+
 ```bash
-docker run -n frontend -d -p 5223:8080 frontend:v1
+docker run --name frontend -d -p 5223:8080 frontend:v1
 ```
 
-This command runs the frontend container, under the name 'frontend', and maps port 5223 on the host, to port 8080 inside the container. The good news here, is that this port was already declared as the frontend port inside the 'devcontainer.json' file we saw earlier.
-This means, that if you go the the 'Ports' tab now, and click on the 'globe' icon next to that port number you should see the frontend app.
+This command runs the frontend container with the name `frontend` and maps port `5223` on the host to port `8080` inside the container. This port was already declared as a port named `Frontend` inside the `devcontainer.json` file.
+Go to the `Ports` tab again, and click on the 'globe' icon next to that port number to view the frontend application.
 
-<img width="1306" height="214" alt="image" src="https://github.com/user-attachments/assets/1e1f78e8-31d1-48da-b7ce-738e1a970b4f" />
+> Note that we haven't launched the Image API yet, so clicking on the buttons will not work. In a later lab, we will deploy the whole solution.
 
-> Note that we haven't launched the Image API yet, so clicking on the buttons won't work very well. In a later lab, we will deploy the whole solution.
+## Stopping and removing the container
 
-### Stopping and removing the container
-Run this command to stop and delete the Frontend container:
+Run this command to stop and delete the `frontend` container:
+
 ```bash
 docker rm -f frontend
 ```
 
-You should now have an idea about what .NET Aspire does for you under the hood, when it runs containers for you as part of your composition. 
-
+In a later lab you will use Aspire to run containers for you as part of your composition.
