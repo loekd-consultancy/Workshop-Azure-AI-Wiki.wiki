@@ -204,7 +204,7 @@ There is a small `Play` button on the top right corner.
 
 <img width="162" height="132" alt="image" src="https://github.com/user-attachments/assets/80b4b758-9e34-45a0-9dcb-7b669bb61b19" />
 
-Press the button to run the test prompt defined on the bottom of the file. When asked to add or edit settings, make sure to add a configuration section like this:
+Press the button to run the test prompt defined on the bottom of the file. When asked to add or edit settings, make sure to add a (Workspace) configuration section like this:
 
 ```json
 "prompty.modelConfigurations": [
