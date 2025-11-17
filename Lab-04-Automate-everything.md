@@ -106,9 +106,9 @@ Run the following command to get the URL of the 'frontend' container running in 
   ```
 The output should look similar to this:
 
-    ```txt
-    frontend.livelywater-e1234567.westeurope.azurecontainerapps.io
-    ```
+  ```txt
+  frontend.livelywater-e1234567.westeurope.azurecontainerapps.io
+  ```
 
 Copy this URL and paste it into a new browser tab. This should show the application, even though you have not deployed to Container Apps Environment yet? This is because the earlier deployment used images prepared earlier by us during the development of this workshop. This way the initial deployment works, even if the proper images were not available yet.
 
