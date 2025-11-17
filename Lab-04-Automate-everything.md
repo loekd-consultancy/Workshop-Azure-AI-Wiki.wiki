@@ -83,11 +83,11 @@ Build and tag the container image using .NET SDK. Verify that the new image was 
 
 The output of the second statement should look similar to this:
 
-    ```txt
-    REPOSITORY                                     TAG            IMAGE ID       CREATED          SIZE
-    acrworkshopzbl4bnkm4vvlg.azurecr.io/imageapi   v1             1573a7e119d6   36 seconds ago   243MB
-    acrworkshopzbl4bnkm4vvlg.azurecr.io/frontend   v1             7069cbff4d2e   14 minutes ago   271MB
-    ```
+  ```txt
+  REPOSITORY                                     TAG            IMAGE ID       CREATED          SIZE
+  acrworkshopzbl4bnkm4vvlg.azurecr.io/imageapi   v1             1573a7e119d6   36 seconds ago   243MB
+  acrworkshopzbl4bnkm4vvlg.azurecr.io/frontend   v1             7069cbff4d2e   14 minutes ago   271MB
+  ```
 
 Use the following Azure CLI command to push the image:
 
