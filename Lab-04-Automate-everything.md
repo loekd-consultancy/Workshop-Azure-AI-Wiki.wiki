@@ -141,11 +141,11 @@ Just like in Lab 03, the deployment might return an error about OpenAI, due to a
 
 The output should look similar to this:
 
-    ```txt
+  ```txt
     Name                Image
     ------------------  -----------------------------------------------
     frontend-container  acrworkshopzbl1abn23aalg.azurecr.io/frontend:v1
-    ```
+  ```
 
 In your browser, refresh the application page from before. It should now show your customized AskVantage application!
 
