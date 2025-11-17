@@ -41,10 +41,8 @@ spec:
 ```
 
 Inspect the component file. It contains the name `imageapistatestorecomponent` that was also defined in code, which creates the link between code and configuration.
-  - The `type` specifies that this is a component that describes a state store, and that the Dapr sidecar can expect it to be a Redis key/value API. 
-  - Finally it specifies where to find it (localhost:6380) and it can provide credentials for the connection, optionally using secrets.
-  - In the Service code, there's no reference to Redis at all, and we can replace the concrete state store implementation with a different one if needed (for example, when running in a different environment).
 
+The `type` specifies that this is a component that describes a state store, and that the Dapr sidecar can expect it to be a Redis key/value API. Finally, it specifies where to find it (localhost:6380) and it can provide credentials for the connection, optionally using secrets. In the service code, there is no reference to Redis at all, and we can replace the concrete state store implementation with a different one if needed (for example, when running in a different environment).
 
 ### Redis state store implementation
 
@@ -120,12 +118,12 @@ This indicates that your sidecar was able to connect to Redis successfully.
 
 Return to your Codespace and open the Frontend from the `Ports` tab from the port labeled `AskVantageFrontend-http (5223)`.
 
-Open the development tools in your browser by pressing F12, or selecting it from the menu. For Microsoft Edge in Windows you can select `More Tools > Developer tools' from the ellipsis at the top right. In MacOS use the menu options `View > Developer tools
-With the developer tools pane opened, click on the 'network' icon.
+Open the development tools in your browser by pressing F12, or selecting it from the menu. For Microsoft Edge in Windows you can select `More Tools > Developer tools` from the ellipsis at the top right. In MacOS use the menu options `View > Tools > Developer Tools`.
+With the developer tools pane opened, click on the `network` icon.
+  
+<img width="900" src="https://github.com/user-attachments/assets/0ec0cdb6-d698-43d4-883d-caeb8d6f2e7b" />
 
-<img width="1358" height="441" alt="image" src="https://github.com/user-attachments/assets/0ec0cdb6-d698-43d4-883d-caeb8d6f2e7b" />
-
-Next, click on the 'Questions' button in the Frontend app to fetch all saved questions. This screen will fetch saved questions from the Image API and display them. We expect this call to work and to return an empty collection as we have just replaced our state store with a brand new empty one.
+Next, click on the `Questions` button in the Frontend app to fetch all saved questions. This screen will fetch saved questions from the Image API and display them. We expect this call to work and to return an empty collection as we have just replaced our state store with a brand new empty one.
  
 Examine the network call in the browser Development Tools and click on the top network call. It should look similar to this:
 
@@ -166,6 +164,7 @@ In Azure, all resources are grouped into Resource Groups. Every app deployment s
     location: location
   }
   ``` 
+
 The word `targetScope` indicates that we want to deploy this template directly to your subscription. There's no resource group yet, that's what we are doing now. This deployment needs to happen at the subscription level. There are parameters with default values, that specify the Azure region to deploy to, and the name of the resource group. Finally, there's a resource definition that describes the Storage Account we want It uses the parameters. A resource group is a very simple resource, so the amount of variables defined is limited.
 
 ### Create a Resource Group
@@ -224,19 +223,21 @@ This file does not have the `targetScope`, which means it will be deployed at th
 
 ### Create a new Dapr state store component file
 
-- Wait a minute or two until the deployment completes. After that, you should have a storage account. 
-- Run this command to put the name of the storage account into a variable:
+Wait until the deployment completes. After that, you should have a storage account. Run this command to put the name of the storage account into a variable:
+
   ```bash
   STORAGE_ACCOUNT_NAME=$(az storage account list --resource-group rg-workshop --query '[0].name' --output tsv)
   echo $STORAGE_ACCOUNT_NAME
   ```
-- The next step is to get authorization to access it. We can use the Account Key to get access to the storage account, which is a secret value that enables the owner to perform all storage operations. Create it by running this command:
+
+The next step is to get authorization to access it. You can use the Account Key to get access to the storage account, which is a secret value that enables the owner to perform all storage operations. Create it by running this command:
+
   ```bash
   ACCOUNT_KEY=$(az storage account keys list --account-name $STORAGE_ACCOUNT_NAME --resource-group rg-workshop --query '[0].value' --output tsv)
   echo $ACCOUNT_KEY
   ```
 
-We now have the two values we need to create a valid Dapr state store component. To help you get started, we have created a template file which you can use as a starting point. Open the file `src/AskVantage/Aspire/AskVantage.AppHost/DaprComponents/statestore.yaml.template`. We will need to replace the existing state store file with this new version. Run the following command to do this:
+You now have the two values we need to create a valid Dapr state store component. To help you get started, we have created a template file which you can use as a starting point. Open the file `src/AskVantage/Aspire/AskVantage.AppHost/DaprComponents/statestore.yaml.template`. You will need to replace the existing state store file with this new version. Run the following command to do this:
 
   ```bash
   cd /workspaces/Workshop-Azure-AI/src/AskVantage/Aspire/AskVantage.AppHost/DaprComponents
@@ -300,7 +301,7 @@ In Visual Studio Code ensure that the variables have been properly replaced. You
 
 ### Run with a new state store
 
-now that the placeholders have been replaced, it's time to restart the application. In Visual Studio Code run the AppHost again. From the `Ports` tab, open the Aspire dashboard. Open the Console Logs of the Dapr sidecar to verify everything works. Somewhere in the logs there should be a line similar to this:
+Now that the placeholders have been replaced, it's time to restart the application. In Visual Studio Code run the AppHost again. From the `Ports` tab, open the Aspire dashboard. Open the Console Logs of the Dapr sidecar to verify everything works. Somewhere in the logs there should be a line similar to this:
 
 `Component loaded: imageapistatestorecomponent (state.azure.blobstorage/v2)" app_id=imageapi instance=Mac.monsternet.local scope=dapr.runtime.processor type=log`
 
