@@ -209,7 +209,8 @@ Press the button to run the test prompt defined on the bottom of the file. When 
 ```json
 "prompty.modelConfigurations": [
   {
-    "name": "Generic"
+    "name": "Generic",
+    "type": "Ollama"
   }
 ```
 
